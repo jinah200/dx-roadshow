@@ -20,7 +20,7 @@
     <div class="container nav-inner">
       <a class="brand" href="index.html" aria-label="DX Roadshow 홈">
         <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"><path d="M3 6.5c3-1.3 6-1.3 9 .8 3-2.1 6-2.1 9-.8v12c-3-1.3-6-1.3-9 .8-3-2.1-6-2.1-9-.8z"/><path d="M12 7.3v12"/></svg></span>
-        <span class="brand-text"><b>DX Roadshow</b><small>Google for Education · 40분 하이라이트</small></span>
+        <span class="brand-text"><b>DX Roadshow</b><small>Google for Education</small></span>
       </a>
       <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
       <ul class="nav-links">
@@ -35,7 +35,7 @@
   <header class="hero">
     <div class="container hero-inner">
       <div class="hero-copy">
-        <span class="hero-eyebrow reveal"><span class="dots"><i></i><i></i><i></i><i></i></span>Google for Education · DX Roadshow<span class="eyebrow-tag">40-MIN HIGHLIGHT</span></span>
+        <span class="hero-eyebrow reveal"><span class="dots"><i></i><i></i><i></i><i></i></span>Google for Education · DX Roadshow</span>
         <h1 class="reveal" style="--rd:.08s">Gemini Notebook으로<br />여는 <span class="accent">수업 설계</span></h1>
         <p class="hero-lead reveal" style="--rd:.16s">오늘 연수에 오신 선생님, 환영합니다.<br />40분 동안 <b>자료로 맥락을 주고, 스튜디오로 만들고, 안목으로 고르는</b> 흐름을 압축해 경험합니다.</p>
         <div class="hero-actions reveal" style="--rd:.24s">
@@ -165,13 +165,103 @@
       </div>
     </section>
 
+    <!-- ============ 핵심 5원칙 ============ -->
+    <section class="section core-sec" id="core">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="kicker"><span class="mono">02</span>핵심 5원칙</span>
+            <h2>Gemini Notebook, 이 다섯 가지면 충분합니다</h2>
+            <p>40분 동안 익힐 것은 기능 목록이 아니라 일하는 순서입니다. <b>넣고 · 정하고 · 확인하고 · 바꾸고 · 고른다.</b></p>
+          </div>
+        </div>
+
+        <div class="core card reveal" data-tabs>
+          <div class="core-tabs" role="tablist" aria-label="핵심 5원칙">
+            <button role="tab" aria-selected="true" aria-controls="cp1" id="ct1"><span class="mono">01</span><b>소스가 곧 프롬프트</b><small>Sources</small></button>
+            <button role="tab" aria-selected="false" aria-controls="cp2" id="ct2"><span class="mono">02</span><b>역할과 원칙 고정</b><small>Customize</small></button>
+            <button role="tab" aria-selected="false" aria-controls="cp3" id="ct3"><span class="mono">03</span><b>인용으로 확인</b><small>Verify</small></button>
+            <button role="tab" aria-selected="false" aria-controls="cp4" id="ct4"><span class="mono">04</span><b>스튜디오로 바꾸기</b><small>Transform</small></button>
+            <button role="tab" aria-selected="false" aria-controls="cp5" id="ct5"><span class="mono">05</span><b>고르고 다듬기</b><small>Curate</small></button>
+          </div>
+
+          <div class="core-panels">
+            <article class="core-panel" role="tabpanel" id="cp1" aria-labelledby="ct1">
+              <span class="cp-no mono">01 · SOURCES</span>
+              <h3>좋은 소스가 좋은 답을 만듭니다</h3>
+              <p class="cp-why">노트북은 넣어 준 자료 안에서 답합니다. 문장을 다듬는 것보다 <b>무엇을 넣느냐</b>가 결과를 더 크게 바꿉니다.</p>
+              <ul class="cp-how">
+                <li>목적에 맞는 자료만 넣습니다 — 성취기준, 지도서 해당 차시, 교과서 단원, 우리 반 자료</li>
+                <li>주제가 다르면 노트북을 나눕니다. 한 노트북에 한 단원이 기본입니다</li>
+                <li>질문할 때 필요한 소스만 선택해 답의 범위를 좁힙니다</li>
+              </ul>
+              <div class="cp-ex"><span class="mono">EXAMPLE</span>5학년 사회 2단원 노트북 = 성취기준 PDF + 지도서 해당 차시 + 교과서 단원 PDF</div>
+              <a class="cp-link" href="tip.html#setup">적용 방법 보기 →</a>
+            </article>
+
+            <article class="core-panel" role="tabpanel" id="cp2" aria-labelledby="ct2" hidden>
+              <span class="cp-no mono">02 · CUSTOMIZE</span>
+              <h3>답변 방식은 한 번만 정해 둡니다</h3>
+              <p class="cp-why">맞춤형 채팅 설정에 대상과 원칙을 넣어 두면, 매번 길게 쓰지 않아도 같은 기준으로 답합니다.</p>
+              <ul class="cp-how">
+                <li>대상 학년, 출처 표시, 추론 표시 원칙을 넣습니다</li>
+                <li>수업용과 연구용 노트북을 따로 둡니다</li>
+                <li>Tip의 설정문을 복사해 우리 반에 맞게 한두 줄만 고칩니다</li>
+              </ul>
+              <div class="cp-ex"><span class="mono">KEY LINE</span>“소스에 명시되지 않은 내용은 [추론/제안]이라고 표시한 뒤 작성하세요.”</div>
+              <a class="cp-link" href="tip.html#class">설정문 복사하기 →</a>
+            </article>
+
+            <article class="core-panel" role="tabpanel" id="cp3" aria-labelledby="ct3" hidden>
+              <span class="cp-no mono">03 · VERIFY</span>
+              <h3>출처 번호가 근거입니다</h3>
+              <p class="cp-why">답 옆의 인용 번호를 누르면 원문 위치가 보입니다. <b>확인하지 않은 답은 수업에 쓰지 않는다</b>가 기본 습관입니다.</p>
+              <ul class="cp-how">
+                <li>핵심 주장마다 인용 번호를 눌러 원문을 확인합니다</li>
+                <li>출처가 없는 문장은 근거를 다시 묻습니다</li>
+                <li>쓸 만한 답은 메모로 저장해 다음 작업의 재료로 씁니다</li>
+              </ul>
+              <div class="cp-ex"><span class="mono">ASK</span>“방금 답한 내용의 근거가 소스 어디에 있는지 문장 단위로 알려줘.”</div>
+              <a class="cp-link" href="tip.html#questions">확인 질문 더 보기 →</a>
+            </article>
+
+            <article class="core-panel" role="tabpanel" id="cp4" aria-labelledby="ct4" hidden>
+              <span class="cp-no mono">04 · TRANSFORM</span>
+              <h3>같은 소스, 수업 단계별로 다른 형태</h3>
+              <p class="cp-why">스튜디오는 같은 자료를 클릭 한 번에 다른 산출물로 바꿉니다. 수업 단계에 맞춰 고르면 됩니다.</p>
+              <div class="cp-stages">
+                <div><span class="mono">도입</span><b>오디오 오버뷰 · 동영상 개요</b><small>흥미와 배경지식 열기</small></div>
+                <div><span class="mono">전개</span><b>슬라이드 · 인포그래픽 · 마인드맵</b><small>개념 구조화와 비교</small></div>
+                <div><span class="mono">정리</span><b>퀴즈 · 플래시카드 · 보고서</b><small>확인과 복습, 기록</small></div>
+              </div>
+              <div class="cp-ex"><span class="mono">TIP</span>맞춤 설정에는 대상·분량·초점 한두 줄이면 충분합니다. 성취기준 기반 설정문은 프롬프트 웹앱이 만들어 줍니다.</div>
+              <a class="cp-link" href="app.html">프롬프트 웹앱 열기 →</a>
+            </article>
+
+            <article class="core-panel" role="tabpanel" id="cp5" aria-labelledby="ct5" hidden>
+              <span class="cp-no mono">05 · CURATE</span>
+              <h3>결과물은 초안, 고르는 것은 교사</h3>
+              <p class="cp-why">요즘 AI에서 차이를 만드는 것은 질문 문장보다 <b>좋은 결과를 알아보는 안목</b>입니다.</p>
+              <ul class="cp-how">
+                <li>같은 설정으로 2~3개를 만들어 나란히 놓고 봅니다</li>
+                <li>성취기준 · 사실 · 눈높이 · 실행 · 깊이, 다섯 기준으로 고릅니다</li>
+                <li>전체를 다시 만들기보다 약한 부분만 대화로 고칩니다</li>
+              </ul>
+              <div class="cp-ex"><span class="mono">ASK</span>“방금 만든 자료에서 가장 약한 부분 2가지를 짚고, 고친 버전을 보여줘.”</div>
+              <a class="cp-link" href="tip.html#eye">안목 가이드 보기 →</a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ 40분 로드맵 ============ -->
     <section class="section roadmap-sec" id="roadmap">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="kicker"><span class="mono">02</span>40분 로드맵</span>
-            <h2>맥락을 주고, 만들고, 고른다</h2>
+            <span class="kicker"><span class="mono">03</span>40분 로드맵</span>
+            <h2>다섯 원칙을 40분에 담았습니다</h2>
             <p>프롬프트를 잘 쓰는 법보다 <b>좋은 결과를 알아보는 안목</b>에 집중한 40분입니다.</p>
           </div>
           <div class="timer-ctrl">
@@ -200,23 +290,23 @@
           <li class="tl-item reveal" data-seg="1" style="--rd:.05s">
             <span class="tl-time mono">05—15</span>
             <div class="tl-body">
-              <h3>맥락 주기 <small>Context</small></h3>
-              <p>교과서·지도서를 소스로 넣고 맞춤형 채팅 설정으로 ‘근거 있는 답’의 바탕을 만듭니다.</p>
+              <h3>넣고 · 정하기 <small>원칙 01–02</small></h3>
+              <p>교과서·지도서를 소스로 넣고, 맞춤형 채팅 설정으로 답변 원칙을 고정합니다.</p>
             </div>
             <a class="tl-go" href="tip.html#setup">Tip <span>→</span></a>
           </li>
           <li class="tl-item reveal" data-seg="2" style="--rd:.1s">
             <span class="tl-time mono">15—28</span>
             <div class="tl-body">
-              <h3>만들기 <small>Create</small></h3>
-              <p>성취기준과 질문 유형만 골라 스튜디오 프롬프트를 만들고, 슬라이드·퀴즈를 생성해 봅니다.</p>
+              <h3>확인하고 · 바꾸기 <small>원칙 03–04</small></h3>
+              <p>인용으로 근거를 확인한 뒤, 프롬프트 웹앱의 설정문으로 슬라이드·퀴즈 등 스튜디오 산출물을 만듭니다.</p>
             </div>
             <a class="tl-go" href="app.html">웹앱 <span>→</span></a>
           </li>
           <li class="tl-item reveal" data-seg="3" style="--rd:.15s">
             <span class="tl-time mono">28—36</span>
             <div class="tl-body">
-              <h3>고르기 <small>Curate</small></h3>
+              <h3>고르고 · 다듬기 <small>원칙 05</small></h3>
               <p>여러 결과를 나란히 놓고 5가지 기준으로 고른 뒤, 대화로 다듬습니다. 오늘의 핵심입니다.</p>
             </div>
             <a class="tl-go" href="tip.html#eye">안목 <span>→</span></a>
@@ -238,26 +328,6 @@
       </div>
     </section>
 
-    <!-- ============ 진행자 ============ -->
-    <section class="section presenter-sec">
-      <div class="container">
-        <div class="presenter card reveal">
-          <div class="pr-mark" aria-hidden="true">진아</div>
-          <div class="pr-body">
-            <span class="kicker"><span class="mono">03</span>진행</span>
-            <h3>정진아 <small>똑지나쌤</small></h3>
-            <p class="pr-role">초등교사 · Google Certified Trainer · GEG Busan South Leader</p>
-            <ul class="pr-tags">
-              <li>16년 차 초등교사</li>
-              <li>Google Certified Trainer</li>
-              <li>GEG Busan South 리더</li>
-              <li>교사 AI 활용 콘텐츠 제작</li>
-            </ul>
-          </div>
-          <a class="btn btn-line btn-sm pr-link" href="https://blog.naver.com/jinah200" target="_blank" rel="noopener">블로그 바로가기 →</a>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="footer">

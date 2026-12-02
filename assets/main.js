@@ -89,9 +89,9 @@
   const TOTAL = 40 * 60;
   const SEGS = [
     { s: 0, e: 5, label: '출발점 확인' },
-    { s: 5, e: 15, label: '맥락 주기' },
-    { s: 15, e: 28, label: '만들기' },
-    { s: 28, e: 36, label: '고르기' },
+    { s: 5, e: 15, label: '넣고·정하기' },
+    { s: 15, e: 28, label: '확인·바꾸기' },
+    { s: 28, e: 36, label: '고르고·다듬기' },
     { s: 36, e: 40, label: '내 교실로' }
   ];
   const get = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } };
@@ -151,4 +151,32 @@
   window.addEventListener('storage', (e) => { if (e.key === KEY) render(); });
   render();
   setInterval(render, 1000);
+})();
+
+/* Core principles tabs */
+(function () {
+  document.querySelectorAll('[data-tabs]').forEach((box) => {
+    const tabs = [...box.querySelectorAll('[role=tab]')];
+    const show = (t, focus) => {
+      tabs.forEach((x) => {
+        const on = x === t;
+        x.setAttribute('aria-selected', String(on));
+        x.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(x.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !on;
+      });
+      if (focus) t.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.tabIndex = i === 0 ? 0 : -1;
+      t.addEventListener('click', () => show(t));
+      t.addEventListener('keydown', (e) => {
+        const k = e.key;
+        let n = null;
+        if (k === 'ArrowDown' || k === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+        if (k === 'ArrowUp' || k === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (n) { e.preventDefault(); show(n, true); }
+      });
+    });
+  });
 })();
