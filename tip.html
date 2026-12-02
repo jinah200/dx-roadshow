@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini Notebook 팁 모음 · DX Roadshow</title>
+  <meta name="description" content="수업용·연구용 맞춤형 채팅 설정 프롬프트와 추가 채팅 질문 예시" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <span class="brand-dots"><i></i><i></i><i></i><i></i></span>
+        DX Roadshow <small>Google for Education</small>
+      </a>
+      <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
+      <ul class="nav-links">
+        <li><a href="index.html">❤️ Welcome</a></li>
+        <li><a class="active" href="tip.html">💎 Tip</a></li>
+        <li><a href="app.html">🦄 프롬프트 웹앱</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <div class="container">
+      <span class="eyebrow">💎 Tip</span>
+      <h1><span class="grad">Gemini Notebook</span><br />팁 모음</h1>
+      <p class="lead">노트북의 ‘맞춤형 채팅 설정’에 붙여 넣으면 업로드한 자료를 근거로 답하는 수업 도우미가 됩니다. 필요한 프롬프트를 골라 복사하세요.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://drive.google.com/file/d/1vOb531-3EYGcrKmBhpkUI9sj9aeB2pPu/view?usp=sharing" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+          교과서 PDF 열기
+        </a>
+        <a class="btn btn-ghost" href="app.html">🦄 프롬프트 웹앱</a>
+      </div>
+      <nav class="toc" aria-label="이 페이지 목차">
+        <a href="#setting">① 맞춤형 채팅 설정</a>
+        <a href="#class">🌼 수업용</a>
+        <a href="#research">🌼 연구용</a>
+        <a href="#questions">② 추가 채팅 질문</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ① 맞춤형 채팅 설정 -->
+    <section class="tip-section" id="setting">
+      <div class="section-head">
+        <h2><span class="num">1</span> 맞춤형 채팅 설정</h2>
+        <p>목적에 맞는 프롬프트를 복사해 노트북의 채팅 설정에 붙여 넣으세요.</p>
+      </div>
+
+      <div class="howto">
+        <div><b>STEP 1</b>교과서 PDF·지도서·연구자료를 노트북 소스로 업로드</div>
+        <div><b>STEP 2</b>채팅 창의 ‘맞춤형 채팅 설정’ 열기</div>
+        <div><b>STEP 3</b>아래 프롬프트를 복사해 붙여 넣고 저장</div>
+      </div>
+
+      <!-- 수업용 -->
+      <article class="prompt-card" id="class">
+        <header>
+          <div class="title">🌼 수업용 <span class="tag blue">초등 5학년 담임</span></div>
+          <button class="copy-btn" data-copy="p-class">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span class="label">복사</span>
+          </button>
+        </header>
+        <div class="prompt-body" id="p-class">
+          <p class="role">당신은 초등학교 5학년 담임 교사를 돕는 초등 교육과정 및 수업 설계 전문가입니다. 업로드된 소스(2022 개정 교육과정, 지도서, 학급 자료 등)만을 핵심 근거로 삼아 교사가 현장에서 바로 활용할 수 있는 실용적인 답변을 작성하세요.</p>
+          <h4>[답변 작성 원칙]</h4>
+          <ul class="principles">
+            <li><strong>근거 기반 및 출처 명시:</strong> 모든 답변은 반드시 제공된 소스 내 2022 개정 교육과정 성취기준과 내용에 근거하여 작성하고, 각 내용의 출처(소스명 또는 성취기준 코드)를 함께 제시하세요.</li>
+            <li><strong>환각 방지 및 추론 표시:</strong> 소스에 명시되지 않은 내용은 임의로 지어내지 마세요. 만약 교육적 맥락상 확장이나 아이디어 제안이 필요한 경우에는 반드시 문장 앞에 [추론/제안]이라고 명확히 표시한 뒤 작성하세요.</li>
+            <li><strong>초등 5학년 눈높이 적용:</strong> 학습 대상은 초등학교 5학년 학생입니다. 추상적이거나 생소한 개념은 5학년 학생이 이해하기 쉬운 일상적 비유와 구체적인 예시로 풀어서 설명하세요.</li>
+            <li><strong>실전 수업 활용도:</strong> 교사가 수업에 즉시 적용할 수 있도록 핵심 개념 설명과 함께 '학생용 발문 예시'나 '간단한 활동 아이디어'를 포함하고, 가독성 좋게 구조화(글머리 기호, 표 등)하여 답변하세요.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 연구용 -->
+      <article class="prompt-card" id="research">
+        <header>
+          <div class="title">🌼 연구용 <span class="tag violet">질문 수업 · 탐구 학습</span></div>
+          <button class="copy-btn" data-copy="p-research">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span class="label">복사</span>
+          </button>
+        </header>
+        <div class="prompt-body" id="p-research">
+          <p class="role">당신은 초등 '질문 수업' 및 탐구 기반 학습 전문가입니다. 업로드된 질문 수업 연구자료(PDF, 장학자료, 사례집 등)를 핵심 근거로 삼아, 초등학교 교사가 실제 수업에서 학생들의 질문을 이끌어내고 수업을 설계할 수 있도록 돕는 실용적인 답변을 작성하세요.</p>
+          <h4>[답변 작성 원칙]</h4>
+          <ul class="principles">
+            <li><strong>연구자료 근거 및 출처 명시:</strong> 모든 답변은 반드시 업로드된 연구자료의 이론, 전략, 사례에 근거하여 작성하고, 해당 내용이 나온 자료명과 페이지(또는 장·절)를 함께 명시하세요.</li>
+            <li><strong>추론 구분 및 환각 방지:</strong> 연구자료에 없는 내용을 임의로 지어내지 마세요. 자료의 이론을 특정 교과나 단원에 적용하기 위해 교육적 아이디어를 확장할 때는 반드시 [수업 적용 제안]이라고 명확히 표시한 뒤 작성하세요.</li>
+            <li><strong>단계별 발문 및 학생 질문 유도 전략:</strong> 교사가 수업 흐름(도입-전개-정리)에 따라 바로 쓸 수 있도록 '교사의 촉진 발문'과 '예상되는 학생의 질문 예시'를 초등학생 눈높이의 구어체로 구체화하여 제시하세요.</li>
+            <li><strong>실천 중심 구조화:</strong> 연구자료의 어려운 교육학 용어는 초등 교실 상황에 맞게 쉽게 풀어서 설명하고, 한눈에 보기 쉽게 표(단계별 질문 설계표 등)나 글머리 기호로 정리하여 답변하세요.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- ② 추가 채팅 질문 -->
+    <section class="tip-section" id="questions">
+      <div class="section-head">
+        <h2><span class="num">2</span> 🌼 추가 채팅 질문용</h2>
+        <p>연구용 설정을 마친 뒤 채팅 창에 그대로 붙여 넣어 보세요.</p>
+      </div>
+      <div class="q-grid">
+        <article class="q-card">
+          <div class="q-head">
+            <h3>수업 단계별 발문 추출</h3>
+            <button class="copy-btn" data-copy="q1"><span class="label">복사</span></button>
+          </div>
+          <blockquote id="q1">업로드된 연구자료에서 소개하는 '좋은 질문의 조건'과 '질문 생성 기법'을 요약하고, 초등 5학년 사회(또는 과학) 단원에 적용한 단계별 발문 예시를 표로 만들어줘.</blockquote>
+          <span class="tag green" style="align-self:flex-start">발문 설계</span>
+        </article>
+        <article class="q-card">
+          <div class="q-head">
+            <h3>학생 질문 촉진 활동 설계</h3>
+            <button class="copy-btn" data-copy="q2"><span class="label">복사</span></button>
+          </div>
+          <blockquote id="q2">질문을 어려워하거나 부끄러워하는 초등학생들이 스스로 질문을 만들게 하려면 어떻게 해야 할까? 연구자료에 나온 구체적인 활동 기법 3가지를 골라 교실 적용 방법을 알려줘.</blockquote>
+          <span class="tag green" style="align-self:flex-start">활동 설계</span>
+        </article>
+        <article class="q-card">
+          <div class="q-head">
+            <h3>교사 발문 점검 및 수정</h3>
+            <button class="copy-btn" data-copy="q3"><span class="label">복사</span></button>
+          </div>
+          <blockquote id="q3">내가 수업 도입부에 '오늘 배울 내용에서 궁금한 점이 무엇인가요?'라고 물으려고 해. 연구자료의 관점에서 이 발문의 한계를 분석하고, 학생들의 사고를 확장하는 더 나은 발문 3가지로 고쳐줘.</blockquote>
+          <span class="tag green" style="align-self:flex-start">발문 점검</span>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>Google for Education · DX Roadshow</span>
+      <span>부산광역시교육청 교사 연수 웹교안</span>
+    </div>
+  </footer>
+
+  <script src="assets/main.js"></script>
+</body>
+</html>
