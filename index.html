@@ -1,166 +1,235 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="no-js">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DX Roadshow · 오늘 연수 오신 선생님, 환영합니다!</title>
-  <meta name="description" content="Google for Education DX Roadshow · 부산광역시교육청 선생님 연수 웹교안" />
-  <meta property="og:title" content="DX Roadshow · 오늘 연수 오신 선생님, 환영합니다!" />
-  <meta property="og:description" content="Gemini Notebook 팁과 수업 프롬프트 웹앱을 한곳에서 만나보세요." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>" />
+  <title>DX Roadshow · Gemini Notebook으로 여는 수업 설계</title>
+  <meta name="description" content="Google for Education DX Roadshow · 부산광역시교육청 교사 연수 웹교안. 실시간 설문, Gemini Notebook 팁, 수업 프롬프트 웹앱." />
+  <meta property="og:title" content="DX Roadshow · Gemini Notebook으로 여는 수업 설계" />
+  <meta property="og:description" content="1분 설문으로 시작해 Gemini Notebook 맞춤 설정과 수업 프롬프트 실습까지." />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b1220'/><path d='M9 10.5c2.4-1 4.8-1 7 .6 2.2-1.6 4.6-1.6 7-.6v11c-2.4-1-4.8-1-7 .6-2.2-1.6-4.6-1.6-7-.6z' fill='none' stroke='white' stroke-width='1.8' stroke-linejoin='round'/></svg>" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="prefetch" href="app/assets/index.js" />
   <link rel="stylesheet" href="assets/style.css" />
+  <script>document.documentElement.classList.replace("no-js","js")</script>
 </head>
 <body>
-
+  <div class="g-line" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <nav class="nav">
-    <div class="container">
-      <a class="brand" href="index.html">
-        <span class="brand-dots"><i></i><i></i><i></i><i></i></span>
-        DX Roadshow <small>Google for Education</small>
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="DX Roadshow 홈">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"><path d="M3 6.5c3-1.3 6-1.3 9 .8 3-2.1 6-2.1 9-.8v12c-3-1.3-6-1.3-9 .8-3-2.1-6-2.1-9-.8z"/><path d="M12 7.3v12"/></svg></span>
+        <span class="brand-text"><b>DX Roadshow</b><small>Google for Education · 부산광역시교육청</small></span>
       </a>
       <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
       <ul class="nav-links">
-        <li><a class="active" href="index.html">❤️ Welcome</a></li>
-        <li><a href="tip.html">💎 Tip</a></li>
-        <li><a href="app.html">🦄 프롬프트 웹앱</a></li>
+        <li><a class="active" href="index.html"><span class="idx">01</span>Welcome</a></li>
+        <li><a href="tip.html"><span class="idx">02</span>Tip</a></li>
+        <li><a href="app.html"><span class="idx">03</span>프롬프트 웹앱</a></li>
       </ul>
     </div>
   </nav>
 
-  <!-- ===================== 웰컴 무대 ===================== -->
-  <section class="welcome-stage">
-    <div class="aurora a1"></div>
-    <div class="aurora a2"></div>
-    <div class="aurora a3"></div>
-    <div class="aurora a4"></div>
-    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
-
-    <div class="welcome-inner">
-      <div class="badge">
-        <span class="brand-dots"><i></i><i></i><i></i><i></i></span>
-        Google for Education · DX Roadshow
-      </div>
-      <p class="sub-welcome">부산광역시교육청 선생님들, 환영합니다 ✨</p>
-
-      <div class="title-wrap">
-        <svg class="sparkle s1" viewBox="0 0 64 64"><path d="M32 4C33.5 21 43 30.5 60 32C43 33.5 33.5 43 32 60C30.5 43 21 33.5 4 32C21 30.5 30.5 21 32 4Z" fill="#FBBF24"/></svg>
-        <svg class="sparkle s2" viewBox="0 0 64 64"><path d="M32 8C33.5 23 41 30.5 56 32C41 33.5 33.5 41 32 56C30.5 41 23 33.5 8 32C23 30.5 30.5 23 32 8Z" fill="#FDE047"/></svg>
-        <svg class="sparkle s3" viewBox="0 0 64 64"><path d="M32 10C33.5 24 40 30.5 54 32C40 33.5 33.5 40 32 54C30.5 40 24 33.5 10 32C24 30.5 30.5 24 32 10Z" fill="#F59E0B"/></svg>
-        <svg class="sparkle s4" viewBox="0 0 64 64"><path d="M32 4C33.5 21 43 30.5 60 32C43 33.5 33.5 43 32 60C30.5 43 21 33.5 4 32C21 30.5 30.5 21 32 4Z" fill="#FBBF24"/></svg>
-        <h1 class="main-title">
-          <span class="line">오늘 연수 오신 선생님,</span>
-          <span class="line">모두 <span class="highlight-word">기분좋은 하루</span> 되세요!</span>
-        </h1>
-      </div>
-
-      <!-- 오리지널 마스코트 3인방 -->
-      <div class="mascots" aria-label="춤추는 연수 마스코트">
-        <!-- 노트 -->
-        <div class="mascot">
-          <svg viewBox="0 0 120 150" aria-hidden="true">
-            <g class="body-anim">
-              <rect x="18" y="30" width="84" height="104" rx="18" fill="#60A5FA"/>
-              <rect x="18" y="30" width="84" height="104" rx="18" fill="url(#gBlue)"/>
-              <rect x="30" y="98" width="60" height="5" rx="2.5" fill="#fff" opacity=".45"/>
-              <rect x="30" y="110" width="42" height="5" rx="2.5" fill="#fff" opacity=".45"/>
-              <g fill="none" stroke="#1E3A8A" stroke-width="4" stroke-linecap="round">
-                <path d="M38 36 V24 a6 6 0 0 1 12 0 V30"/>
-                <path d="M54 36 V24 a6 6 0 0 1 12 0 V30"/>
-                <path d="M70 36 V24 a6 6 0 0 1 12 0 V30"/>
-              </g>
-              <circle cx="47" cy="66" r="6.5" fill="#0F172A"/><circle cx="49" cy="63.5" r="2.2" fill="#fff"/>
-              <circle cx="73" cy="66" r="6.5" fill="#0F172A"/><circle cx="75" cy="63.5" r="2.2" fill="#fff"/>
-              <ellipse cx="37" cy="80" rx="6" ry="3.5" fill="#FB7185" opacity=".55"/>
-              <ellipse cx="83" cy="80" rx="6" ry="3.5" fill="#FB7185" opacity=".55"/>
-              <path d="M53 79 q7 8 14 0" fill="none" stroke="#0F172A" stroke-width="3.2" stroke-linecap="round"/>
-            </g>
-            <defs><linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93C5FD" stop-opacity=".6"/><stop offset="1" stop-color="#2563EB" stop-opacity=".35"/></linearGradient></defs>
-          </svg>
-          <span class="label">노트봇</span>
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="hero-eyebrow reveal"><span class="dots"><i></i><i></i><i></i><i></i></span>Google for Education · DX Roadshow</span>
+        <h1 class="reveal" style="--rd:.08s">Gemini Notebook으로<br />여는 <span class="accent">수업 설계</span></h1>
+        <p class="hero-lead reveal" style="--rd:.16s">부산광역시교육청 선생님, 오늘 연수에 오신 것을 환영합니다.<br />내 수업 자료를 근거로 대화하고, 클릭 한 번에 수업 산출물로 바꾸는 방법을 함께 익힙니다.</p>
+        <div class="hero-actions reveal" style="--rd:.24s">
+          <a class="btn btn-primary" href="#survey">
+            1분 설문으로 시작
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+          </a>
+          <button class="btn btn-line" data-present>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            결과 발표 화면
+          </button>
         </div>
-
-        <!-- 반짝별 -->
-        <div class="mascot">
-          <svg viewBox="0 0 120 150" aria-hidden="true">
-            <g class="body-anim">
-              <polygon points="60,32 72.9,62.2 105.7,65.2 80.9,86.8 88.2,118.8 60,102 31.8,118.8 39.1,86.8 14.3,65.2 47.1,62.2"
-                       fill="#FCD34D" stroke="#FCD34D" stroke-width="14" stroke-linejoin="round" transform="translate(0 10)"/>
-              <polygon points="60,32 72.9,62.2 105.7,65.2 80.9,86.8 88.2,118.8 60,102 31.8,118.8 39.1,86.8 14.3,65.2 47.1,62.2"
-                       fill="url(#gYellow)" transform="translate(0 10)"/>
-              <circle cx="49" cy="84" r="6.5" fill="#0F172A"/><circle cx="51" cy="81.5" r="2.2" fill="#fff"/>
-              <circle cx="71" cy="84" r="6.5" fill="#0F172A"/><circle cx="73" cy="81.5" r="2.2" fill="#fff"/>
-              <ellipse cx="40" cy="97" rx="5.5" ry="3.2" fill="#FB7185" opacity=".6"/>
-              <ellipse cx="80" cy="97" rx="5.5" ry="3.2" fill="#FB7185" opacity=".6"/>
-              <path d="M53 95 q7 9 14 0 z" fill="#B45309"/>
-            </g>
-            <defs><linearGradient id="gYellow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FEF3C7" stop-opacity=".7"/><stop offset="1" stop-color="#F59E0B" stop-opacity=".35"/></linearGradient></defs>
-          </svg>
-          <span class="label">반짝별</span>
-        </div>
-
-        <!-- 말풍선 -->
-        <div class="mascot">
-          <svg viewBox="0 0 120 150" aria-hidden="true">
-            <g class="body-anim">
-              <path d="M60 36 C88 36 108 54 108 80 C108 106 88 122 60 122 C52 122 45 121 39 118 L20 130 L25 110 C16 102 12 92 12 80 C12 54 32 36 60 36 Z" fill="#6EE7B7"/>
-              <path d="M60 36 C88 36 108 54 108 80 C108 106 88 122 60 122 C52 122 45 121 39 118 L20 130 L25 110 C16 102 12 92 12 80 C12 54 32 36 60 36 Z" fill="url(#gGreen)"/>
-              <circle cx="88" cy="30" r="5" fill="#34D399"/><circle cx="100" cy="20" r="3" fill="#34D399"/>
-              <circle cx="47" cy="76" r="6.5" fill="#0F172A"/><circle cx="49" cy="73.5" r="2.2" fill="#fff"/>
-              <circle cx="73" cy="76" r="6.5" fill="#0F172A"/><circle cx="75" cy="73.5" r="2.2" fill="#fff"/>
-              <ellipse cx="36" cy="90" rx="6" ry="3.5" fill="#FB7185" opacity=".5"/>
-              <ellipse cx="84" cy="90" rx="6" ry="3.5" fill="#FB7185" opacity=".5"/>
-              <path d="M53 89 q7 8 14 0" fill="none" stroke="#0F172A" stroke-width="3.2" stroke-linecap="round"/>
-            </g>
-            <defs><linearGradient id="gGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D1FAE5" stop-opacity=".6"/><stop offset="1" stop-color="#059669" stop-opacity=".3"/></linearGradient></defs>
-          </svg>
-          <span class="label">질문이</span>
+        <div class="live-strip reveal" style="--rd:.32s">
+          <span class="live-pill" data-sv-status>연결 중…</span>
+          <span class="live-count"><b class="count" data-sv-total>0</b>명의 선생님이 응답했습니다</span>
         </div>
       </div>
-    </div>
 
-    <div class="music-note n1">♪</div>
-    <div class="music-note n2">♫</div>
-    <div class="music-note n3">♪</div>
-
-    <div class="stage-controls">
-      <button class="ctrl-btn" id="btn-confetti">🎉 꽃가루 팡!</button>
-      <button class="ctrl-btn" id="btn-music">🎵 멜로디 켜기</button>
-      <button class="ctrl-btn" id="btn-fullscreen">🖥️ 전체화면</button>
-    </div>
-  </section>
-
-  <!-- ===================== 오늘의 연수 바로가기 ===================== -->
-  <section class="quick-links">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">오늘의 연수</span>
-        <h2>무엇부터 살펴볼까요?</h2>
-        <p>Gemini Notebook을 수업과 연구에 바로 쓰는 방법을 두 갈래로 정리했습니다.</p>
+      <div class="flowviz reveal" style="--rd:.2s" aria-label="수업 자료가 Gemini Notebook을 거쳐 9가지 스튜디오 산출물이 되는 흐름">
+        <svg class="fv-lines" viewBox="0 0 560 460" preserveAspectRatio="none" aria-hidden="true">
+          <path id="fs0" class="fl in" d="M150 110 C 185 110, 180 230, 214 230"/>
+          <path id="fs1" class="fl in" d="M150 230 C 185 230, 180 230, 214 230"/>
+          <path id="fs2" class="fl in" d="M150 350 C 185 350, 180 230, 214 230"/>
+          <path id="fo0" class="fl out" d="M346 230 C 380 230, 375 46, 410 46"/>
+          <path id="fo1" class="fl out" d="M346 230 C 380 230, 375 92, 410 92"/>
+          <path id="fo2" class="fl out" d="M346 230 C 380 230, 375 138, 410 138"/>
+          <path id="fo3" class="fl out" d="M346 230 C 380 230, 375 184, 410 184"/>
+          <path id="fo4" class="fl out" d="M346 230 C 380 230, 375 230, 410 230"/>
+          <path id="fo5" class="fl out" d="M346 230 C 380 230, 375 276, 410 276"/>
+          <path id="fo6" class="fl out" d="M346 230 C 380 230, 375 322, 410 322"/>
+          <path id="fo7" class="fl out" d="M346 230 C 380 230, 375 368, 410 368"/>
+          <path id="fo8" class="fl out" d="M346 230 C 380 230, 375 414, 410 414"/>
+          <circle r="3.2" class="dot d-in"><animateMotion dur="2.4s" begin="0.0s" repeatCount="indefinite" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".45 0 .25 1"><mpath href="#fs0"/></animateMotion></circle>
+          <circle r="3.2" class="dot d-in"><animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".45 0 .25 1"><mpath href="#fs1"/></animateMotion></circle>
+          <circle r="3.2" class="dot d-in"><animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".45 0 .25 1"><mpath href="#fs2"/></animateMotion></circle>
+          <circle r="3" class="dot d-out" opacity="0"><animateMotion dur="5.4s" begin="1.2s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;.333;1"><mpath href="#fo0"/></animateMotion><animate attributeName="opacity" dur="5.4s" begin="1.2s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;.33;.34;1"/></circle>
+          <circle r="3" class="dot d-out" opacity="0"><animateMotion dur="5.4s" begin="1.8s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;.333;1"><mpath href="#fo1"/></animateMotion><animate attributeName="opacity" dur="5.4s" begin="1.8s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;.33;.34;1"/></circle>
+          <circle r="3" class="dot d-out" opacity="0"><animateMotion dur="5.4s" begin="2.4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;.333;1"><mpath href="#fo2"/></animateMotion><animate attributeName="opacity" dur="5.4s" begin="2.4s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;.33;.34;1"/></circle>
+          <circle r="3" class="dot d-out" opacity="0"><animateMotion dur="5.4s" begin="3.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;.333;1"><mpath href="#fo3"/></animateMotion><animate attributeName="opacity" dur="5.4s" begin="3.0s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;.33;.34;1"/></circle>
+          <circle r="3" class="dot d-out" opacity="0"><animateMotion dur="5.4s" begin="3.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;.333;1"><mpath href="#fo4"/></animateMotion><animate attributeName="opacity" dur="5.4s" begin="3.6s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;.33;.34;1"/></circle>
+          <circle r="3" class="dot d-out" opacity="0"><animateMotion dur="5.4s" begin="4.2s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;.333;1"><mpath href="#fo5"/></animateMotion><animate attributeName="opacity" dur="5.4s" begin="4.2s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;.33;.34;1"/></circle>
+          <circle r="3" class="dot d-out" opacity="0"><animateMotion dur="5.4s" begin="4.8s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;.333;1"><mpath href="#fo6"/></animateMotion><animate attributeName="opacity" dur="5.4s" begin="4.8s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;.33;.34;1"/></circle>
+          <circle r="3" class="dot d-out" opacity="0"><animateMotion dur="5.4s" begin="5.4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;.333;1"><mpath href="#fo7"/></animateMotion><animate attributeName="opacity" dur="5.4s" begin="5.4s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;.33;.34;1"/></circle>
+          <circle r="3" class="dot d-out" opacity="0"><animateMotion dur="5.4s" begin="6.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;.333;1"><mpath href="#fo8"/></animateMotion><animate attributeName="opacity" dur="5.4s" begin="6.0s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;.33;.34;1"/></circle>
+        </svg>
+        <ul class="fv-src" aria-hidden="true">
+          <li style="top:16.957%"><span class="ic">PDF</span><span><b>2022 교육과정</b><small>성취기준</small></span></li>
+          <li style="top:43.043%"><span class="ic">BOOK</span><span><b>교사용 지도서</b><small>단원·차시</small></span></li>
+          <li style="top:69.130%"><span class="ic">DOC</span><span><b>학급 자료</b><small>활동지·사례</small></span></li>
+        </ul>
+        <div class="fv-core" aria-hidden="true">
+          <div class="fv-core-in">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M3 6.5c3-1.3 6-1.3 9 .8 3-2.1 6-2.1 9-.8v12c-3-1.3-6-1.3-9 .8-3-2.1-6-2.1-9-.8z"/><path d="M12 7.3v12"/></svg>
+            <b>Gemini<br />Notebook</b>
+            <small>소스 근거 대화</small>
+          </div>
+        </div>
+        <ul class="fv-out" aria-hidden="true">
+          <li style="top:6.304%;--d:3.0s">오디오 오버뷰</li>
+          <li style="top:16.304%;--d:3.6s">동영상 개요</li>
+          <li style="top:26.304%;--d:4.2s">슬라이드 자료</li>
+          <li style="top:36.304%;--d:4.8s">인포그래픽</li>
+          <li style="top:46.304%;--d:5.4s">보고서</li>
+          <li style="top:56.304%;--d:6.0s">마인드맵</li>
+          <li style="top:66.304%;--d:6.6s">데이터 테이블</li>
+          <li style="top:76.304%;--d:7.2s">플래시카드</li>
+          <li style="top:86.304%;--d:7.8s">퀴즈</li>
+        </ul>
+        <span class="fv-cap fv-cap-l">SOURCES</span>
+        <span class="fv-cap fv-cap-r">STUDIO · 9</span>
       </div>
-      <div class="link-grid">
-        <a class="link-card" href="tip.html">
-          <span class="icon" style="background:#eff6ff">💎</span>
-          <h3>Gemini Notebook 팁 모음</h3>
-          <p>수업용·연구용 맞춤형 채팅 설정 프롬프트와 바로 쓰는 추가 질문 예시를 복사해 쓰세요.</p>
-          <span class="go">팁 보러 가기</span>
-        </a>
-        <a class="link-card" href="app.html">
-          <span class="icon" style="background:#f5f3ff">🦄</span>
-          <h3>프롬프트 웹앱 · Notebook Studio Lab</h3>
-          <p>성취기준과 질문 유형만 고르면 Gemini Notebook 스튜디오용 수업 프롬프트가 완성됩니다.</p>
-          <span class="go">웹앱 열기</span>
-        </a>
-      </div>
     </div>
-  </section>
+  </header>
+
+  <main>
+    <!-- ============ SURVEY ============ -->
+    <section class="section" id="survey">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="kicker"><span class="mono">01</span>사전 설문</span>
+            <h2>시작하기 전에, 선생님의 지금을 알려 주세요</h2>
+            <p>두 문항, 1분이면 충분합니다. 결과는 오른쪽에 바로 집계되어 함께 볼 수 있습니다.</p>
+          </div>
+        </div>
+
+        <div class="survey-grid">
+          <div class="card sv-card reveal" id="survey-app">
+            <div class="sv-form">
+              <div class="sv-meta"><span class="sv-step">Q1 / 2</span><span class="sv-time">약 1분 · 익명</span></div>
+              <div class="sv-progress"><i></i></div>
+              <h3 class="sv-q-title">Gemini Notebook을 얼마나 활용하고 계신가요?</h3>
+              <div class="sv-options" role="radiogroup"></div>
+              <div class="sv-actions">
+                <button class="btn btn-line sv-prev" hidden>이전</button>
+                <button class="btn btn-accent sv-next" disabled>다음</button>
+              </div>
+            </div>
+            <div class="sv-done" hidden>
+              <div class="sv-done-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#188038" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
+              <h3>응답해 주셔서 감사합니다</h3>
+              <p>오른쪽에서 연수실 전체 결과를 실시간으로 확인하세요.</p>
+              <ul class="sv-mine"></ul>
+              <div class="sv-actions">
+                <button class="btn btn-line btn-sm sv-edit">응답 수정</button>
+                <a class="btn btn-primary btn-sm" href="tip.html">다음: Gemini Notebook 팁 →</a>
+              </div>
+            </div>
+            <p class="demo-note" id="sv-demo-note" hidden>지금은 <b>데모 모드</b>입니다. 이 브라우저 안에서만 집계됩니다. 참석자 전체가 실시간으로 공유하려면 <code>assets/config.js</code>에 설문 서버 주소를 넣어 주세요(README 참고).</p>
+          </div>
+
+          <div class="card rs-card reveal" style="--rd:.1s" aria-live="polite">
+            <div class="rs-head">
+              <h3>실시간 응답 현황</h3>
+              <span class="live-pill" data-sv-status>연결 중…</span>
+            </div>
+            <div class="rs-total">
+              <b class="count" data-sv-total>0</b><span>명 참여</span>
+              <button class="btn btn-line btn-sm" data-present>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+                크게 보기
+              </button>
+            </div>
+            <div id="sv-results"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FLOW ============ -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="kicker"><span class="mono">02</span>오늘의 흐름</span>
+            <h2>설문 다음에는 이렇게 진행합니다</h2>
+          </div>
+        </div>
+        <div class="flow">
+          <a class="card flow-card reveal" href="#survey">
+            <span class="flow-no">STEP 01</span>
+            <span class="flow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>
+            <h3>출발점 확인</h3>
+            <p>Gemini Notebook 활용 수준과 관심 활용 분야를 실시간으로 함께 확인합니다.</p>
+            <span class="flow-go">설문으로 이동 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+          </a>
+          <a class="card flow-card reveal" style="--rd:.08s" href="tip.html">
+            <span class="flow-no">STEP 02</span>
+            <span class="flow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
+            <h3>맞춤형 채팅 설정</h3>
+            <p>수업용·연구용 역할 프롬프트를 노트북에 적용해, 업로드한 자료만 근거로 답하게 만듭니다.</p>
+            <span class="flow-go">Gemini Notebook 팁 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+          </a>
+          <a class="card flow-card reveal" style="--rd:.16s" href="app.html">
+            <span class="flow-no">STEP 03</span>
+            <span class="flow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg></span>
+            <h3>스튜디오 프롬프트 실습</h3>
+            <p>성취기준과 질문 유형을 고르면 슬라이드·퀴즈 등 9종 스튜디오용 프롬프트가 완성됩니다.</p>
+            <span class="flow-go">프롬프트 웹앱 열기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer class="footer">
     <div class="container">
-      <span>Google for Education · DX Roadshow</span>
-      <span>부산광역시교육청 교사 연수 웹교안</span>
+      <span><b>DX Roadshow</b> · Google for Education</span>
+      <span>부산광역시교육청 교사 연수 웹교안 — 오늘 연수 오신 선생님, 모두 기분 좋은 하루 되세요.</span>
     </div>
   </footer>
 
+  <!-- ============ 발표 화면 ============ -->
+  <div class="present" id="sv-present" hidden role="dialog" aria-label="설문 결과 발표 화면">
+    <div class="pv-top">
+      <h2>Gemini Notebook, 우리 연수실은 지금</h2>
+      <div class="pv-right">
+        <span class="live-pill" data-sv-status>연결 중…</span>
+        <div class="pv-count"><b class="count" data-sv-total>0</b><span>명 응답</span></div>
+        <button class="btn btn-line btn-sm pv-close">닫기 (Esc)</button>
+      </div>
+    </div>
+    <div class="pv-main">
+      <div class="pv-body"></div>
+      <aside class="pv-qr">
+        <img alt="설문 참여 QR 코드" />
+        <p>휴대폰으로 참여하기</p>
+        <div class="pv-url"></div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="assets/config.js"></script>
   <script src="assets/main.js"></script>
+  <script src="assets/survey.js"></script>
 </body>
 </html>
