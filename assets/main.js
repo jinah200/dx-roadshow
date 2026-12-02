@@ -80,3 +80,75 @@
     map.forEach((_, id) => { const t = document.getElementById(id); if (t) io.observe(t); });
   }
 })();
+
+/* =========================================================
+   40-minute lecture timer (kept across pages)
+   ========================================================= */
+(function () {
+  const KEY = 'dx_timer';
+  const TOTAL = 40 * 60;
+  const SEGS = [
+    { s: 0, e: 5, label: '출발점 확인' },
+    { s: 5, e: 15, label: '맥락 주기' },
+    { s: 15, e: 28, label: '만들기' },
+    { s: 28, e: 36, label: '고르기' },
+    { s: 36, e: 40, label: '내 교실로' }
+  ];
+  const get = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } };
+  const set = (v) => { try { v ? localStorage.setItem(KEY, JSON.stringify(v)) : localStorage.removeItem(KEY); } catch (e) {} };
+  const fmt = (sec) => { sec = Math.max(0, Math.floor(sec)); return String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0'); };
+
+  const navInner = document.querySelector('.nav-inner');
+  let chip = null;
+  const startBtn = document.getElementById('timer-start');
+  const resetBtn = document.getElementById('timer-reset');
+  const sec = document.getElementById('roadmap');
+  const bars = sec ? sec.querySelectorAll('.tl-bar span') : [];
+  const now = sec ? sec.querySelector('.tl-now') : null;
+  const items = sec ? sec.querySelectorAll('.tl-item') : [];
+
+  function render() {
+    const st = get();
+    if (!st) {
+      if (chip) { chip.remove(); chip = null; }
+      if (sec) {
+        sec.classList.remove('timer-on');
+        bars.forEach((b) => b.classList.remove('cur', 'done'));
+        items.forEach((i) => i.classList.remove('cur', 'done'));
+      }
+      if (startBtn) startBtn.querySelector('span').textContent = '강의 타이머 시작';
+      if (resetBtn) resetBtn.hidden = true;
+      return;
+    }
+    const el = (Date.now() - st.start) / 1000;
+    const min = el / 60;
+    const idx = SEGS.findIndex((g) => min >= g.s && min < g.e);
+    const over = el > TOTAL;
+    const label = over ? '시간 초과' : SEGS[idx].label;
+
+    if (navInner && !chip) {
+      chip = document.createElement('a');
+      chip.className = 'nav-timer';
+      chip.href = 'index.html#roadmap';
+      chip.title = '40분 로드맵 보기';
+      navInner.insertBefore(chip, navInner.querySelector('.nav-toggle'));
+    }
+    if (chip) {
+      chip.classList.toggle('over', over);
+      chip.innerHTML = `<i></i><span>${label}</span><b>${over ? '+' + fmt(el - TOTAL) : fmt(TOTAL - el)}</b>`;
+    }
+    if (sec) {
+      sec.classList.add('timer-on');
+      bars.forEach((b, i) => { b.classList.toggle('cur', i === idx); b.classList.toggle('done', over || (idx > -1 && i < idx)); });
+      items.forEach((it, i) => { it.classList.toggle('cur', i === idx); it.classList.toggle('done', over || (idx > -1 && i < idx)); });
+      if (now) { now.style.left = Math.min(100, (el / TOTAL) * 100) + '%'; now.dataset.t = fmt(el); }
+    }
+    if (startBtn) startBtn.querySelector('span').textContent = over ? '강의 종료' : '진행 중 · ' + label;
+    if (resetBtn) resetBtn.hidden = false;
+  }
+  if (startBtn) startBtn.addEventListener('click', () => { if (!get()) { set({ start: Date.now() }); render(); window.dxToast && window.dxToast('40분 타이머를 시작했습니다. 모든 페이지 상단에 표시됩니다.'); } });
+  if (resetBtn) resetBtn.addEventListener('click', () => { set(null); render(); });
+  window.addEventListener('storage', (e) => { if (e.key === KEY) render(); });
+  render();
+  setInterval(render, 1000);
+})();

@@ -4,9 +4,9 @@ Google for Education · DX Roadshow 연수용 웹교안입니다. (부산광역�
 
 | 페이지 | 파일 | 내용 |
 |---|---|---|
-| 01 Welcome | `index.html` | 흐름도 히어로 + 실시간 사전 설문 + 결과 발표 화면(QR) + 오늘의 흐름 |
-| 02 Tip | `tip.html` | Gemini Notebook 맞춤형 채팅 설정 프롬프트, 추가 질문 (복사 버튼) |
-| 03 프롬프트 웹앱 | `app.html` → `app/` | Notebook Studio Lab 핵심 기능 (사이트 안에서 직접 실행) |
+| 01 Welcome | `index.html` | 흐름도 히어로 + 실시간 사전 설문 + 결과 발표 화면(QR) + 40분 로드맵·강의 타이머 + 진행자 소개 |
+| 02 Tip | `tip.html` | 맞춤형 채팅 설정, 추가 질문, 안목(잘 고르기) 가이드 (복사 버튼) |
+| 03 프롬프트 웹앱 | `app.html` → `app/` | Notebook Studio Lab 핵심 기능 + 안목 체크리스트 서랍 |
 
 ```
 dx-roadshow/
@@ -39,7 +39,13 @@ dx-roadshow/
 Notebook Studio Lab의 핵심 기능(프롬프트 빌더·추천 템플릿·내 보관함)만 담았습니다.
 API 키가 필요한 AI 기능은 뺐기 때문에 별도 설정 없이 바로 쓸 수 있습니다.
 
-## 4. 수정 방법
+## 4. 강의 타이머
+
+- 첫 화면 ‘40분 로드맵’의 **강의 타이머 시작**을 누르면 모든 페이지 상단에 남은 시간과 현재 단계가 표시됩니다.
+- 진행자 브라우저에만 저장되며, 수강생 화면에는 나타나지 않습니다. **초기화**로 끌 수 있습니다.
+- 단계별 시간은 `assets/main.js` 아래쪽 `SEGS`에서 바꿀 수 있습니다.
+
+## 5. 수정 방법
 
 - 문구: 각 HTML 파일에서 바로 수정
 - 설문 문항: `assets/survey.js` 위쪽 `QUESTIONS`

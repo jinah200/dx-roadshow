@@ -16,7 +16,7 @@
     <div class="container nav-inner">
       <a class="brand" href="index.html" aria-label="DX Roadshow 홈">
         <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"><path d="M3 6.5c3-1.3 6-1.3 9 .8 3-2.1 6-2.1 9-.8v12c-3-1.3-6-1.3-9 .8-3-2.1-6-2.1-9-.8z"/><path d="M12 7.3v12"/></svg></span>
-        <span class="brand-text"><b>DX Roadshow</b><small>Google for Education · 부산광역시교육청</small></span>
+        <span class="brand-text"><b>DX Roadshow</b><small>Google for Education · 40분 하이라이트</small></span>
       </a>
       <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
       <ul class="nav-links">
@@ -30,8 +30,8 @@
   <header class="page-head">
     <div class="container">
       <span class="kicker reveal"><span class="mono">02</span>Gemini Notebook 팁 모음</span>
-      <h1 class="reveal" style="--rd:.08s">맞춤형 채팅 설정으로<br />자료에 근거해 답하는 노트북 만들기</h1>
-      <p class="lead reveal" style="--rd:.16s">노트북의 ‘맞춤형 채팅 설정’에 역할과 답변 원칙을 넣으면, 업로드한 교육과정·지도서·연구자료를 근거로 답하는 수업 도우미가 됩니다.</p>
+      <h1 class="reveal" style="--rd:.08s">맥락은 소스로 주고,<br />결과는 안목으로 고른다</h1>
+      <p class="lead reveal" style="--rd:.16s">맞춤형 채팅 설정으로 업로드한 교육과정·지도서·연구자료를 근거로 답하게 만들고, 나온 결과는 다섯 가지 기준으로 골라 다듬습니다.</p>
       <div class="actions reveal" style="--rd:.24s">
         <a class="btn btn-primary" href="https://drive.google.com/file/d/1vOb531-3EYGcrKmBhpkUI9sj9aeB2pPu/view?usp=sharing" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
@@ -49,6 +49,7 @@
       <a href="#class">수업용 설정</a>
       <a href="#research">연구용 설정</a>
       <a href="#questions">추가 채팅 질문</a>
+      <a href="#eye">안목: 잘 고르기</a>
     </nav>
 
     <main>
@@ -129,6 +130,78 @@
             </div>
             <button class="copy-btn" data-copy="q3"><span class="label">복사</span></button>
           </article>
+        </div>
+      </section>
+
+      <section class="tip-block reveal" id="eye">
+        <h2><span class="mono">E</span>프롬프트보다 안목</h2>
+        <p class="desc">요즘 모델은 대충 물어도 잘 알아듣습니다. 차이를 만드는 것은 문장이 아니라 <b>맥락·고르기·다듬기</b>입니다.</p>
+
+        <div class="shift card">
+          <div class="shift-col old">
+            <span class="mono">BEFORE</span>
+            <h3>잘 쓰기</h3>
+            <ul>
+              <li>“너는 최고의 전문가야” 같은 역할 주문</li>
+              <li>긴 템플릿을 외워 붙여 넣기</li>
+              <li>한 번에 완벽한 답을 기대하기</li>
+            </ul>
+          </div>
+          <div class="shift-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+          <div class="shift-col new">
+            <span class="mono">NOW</span>
+            <h3>잘 고르기</h3>
+            <ul>
+              <li><b>맥락</b> — 근거가 될 소스를 정확히 넣는다</li>
+              <li><b>비교</b> — 서로 다른 안을 여러 개 받는다</li>
+              <li><b>판단</b> — 기준으로 고르고 대화로 다듬는다</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="sub-h">안목 체크리스트 <small>결과물을 고를 때 이 다섯 가지를 봅니다</small></h3>
+        <ol class="eye-list">
+          <li><b>성취기준 정합</b><span>이 결과물이 정말 그 성취기준을 겨냥하는가? 활동만 화려하고 목표에서 벗어나지 않았는가?</span></li>
+          <li><b>사실·출처</b><span>소스에 있는 내용인가? 출처 표시가 맞는가? 그럴듯한 오류는 없는가?</span></li>
+          <li><b>학생 눈높이</b><span>우리 반 아이들이 읽고 이해할 수 있는 어휘와 예시인가?</span></li>
+          <li><b>수업 실행</b><span>40분 안에, 우리 교실 환경에서 실제로 돌아가는가?</span></li>
+          <li><b>사고의 깊이</b><span>사실 확인에서 멈추지 않고 개념·이유·전이 질문까지 이어지는가?</span></li>
+        </ol>
+
+        <h3 class="sub-h">고르기를 돕는 질문 <small>결과를 받은 뒤 채팅 창에 이어서 붙여 넣으세요</small></h3>
+        <div class="q-list">
+          <article class="card q-item">
+            <div>
+              <h3><span class="mono">E1</span>여러 안 받기 <span class="chip blue">비교</span></h3>
+              <blockquote id="e1">같은 성취기준으로 서로 접근 방식이 다른 수업 도입 활동 3가지를 제안해줘. 각 안은 한 문단으로 쓰고, 어떤 학생에게 특히 잘 맞는지도 덧붙여줘.</blockquote>
+            </div>
+            <button class="copy-btn" data-copy="e1"><span class="label">복사</span></button>
+          </article>
+          <article class="card q-item">
+            <div>
+              <h3><span class="mono">E2</span>기준표로 비교 <span class="chip blue">판단</span></h3>
+              <blockquote id="e2">위 3가지 안을 성취기준 정합, 출처 근거, 학생 눈높이, 40분 실행 가능성, 사고의 깊이 기준으로 비교하는 표를 만들어줘. 소스에 근거가 없는 판단은 [추론]이라고 표시해줘.</blockquote>
+            </div>
+            <button class="copy-btn" data-copy="e2"><span class="label">복사</span></button>
+          </article>
+          <article class="card q-item">
+            <div>
+              <h3><span class="mono">E3</span>스스로 약점 찾기 <span class="chip blue">검토</span></h3>
+              <blockquote id="e3">방금 만든 자료에서 가장 약한 부분 2가지를 냉정하게 짚어줘. 사실 오류 가능성, 학생이 헷갈릴 표현, 시간 배분 문제를 중심으로 보고 고친 버전도 함께 보여줘.</blockquote>
+            </div>
+            <button class="copy-btn" data-copy="e3"><span class="label">복사</span></button>
+          </article>
+          <article class="card q-item">
+            <div>
+              <h3><span class="mono">E4</span>학생 눈으로 보기 <span class="chip blue">관점 전환</span></h3>
+              <blockquote id="e4">초등 5학년 학생 입장에서 이 자료를 처음 본다고 생각하고, 이해하기 어려운 단어와 다음에 떠올릴 질문 3가지를 적어줘. 그 질문을 수업 발문으로 바꿔줘.</blockquote>
+            </div>
+            <button class="copy-btn" data-copy="e4"><span class="label">복사</span></button>
+          </article>
+        </div>
+
+        <div class="eye-note">
+          <b>핵심은 기준입니다.</b> 예전에는 기준을 프롬프트에 미리 적었다면, 이제는 결과를 보고 판단하는 데 씁니다. 그래서 교사의 전문성이 더 중요해집니다.
         </div>
       </section>
     </main>
