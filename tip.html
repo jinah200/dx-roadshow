@@ -30,8 +30,8 @@
   <header class="page-head">
     <div class="container">
       <span class="kicker reveal"><span class="mono">02</span>Gemini Notebook 팁 모음</span>
-      <h1 class="reveal" style="--rd:.08s">맥락은 소스로 주고,<br />결과는 안목으로 고른다</h1>
-      <p class="lead reveal" style="--rd:.16s">맞춤형 채팅 설정으로 업로드한 교육과정·지도서·연구자료를 근거로 답하게 만들고, 나온 결과는 다섯 가지 기준으로 골라 다듬습니다.</p>
+      <h1 class="reveal" style="--rd:.08s">화면으로 익히고,<br />교실에서 바로 쓰는 Gemini Notebook</h1>
+      <p class="lead reveal" style="--rd:.16s">실제 화면을 따라 기본 사용법을 익히고, 맞춤형 채팅 설정과 교실 활용 레시피를 복사해 바로 써 보세요. 마지막으로 결과물을 고르는 안목까지 정리합니다.</p>
       <div class="actions reveal" style="--rd:.24s">
         <a class="btn btn-primary" href="https://drive.google.com/file/d/1vOb531-3EYGcrKmBhpkUI9sj9aeB2pPu/view?usp=sharing" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
@@ -45,21 +45,108 @@
   <div class="container tip-layout">
     <nav class="toc" aria-label="이 페이지 목차">
       <p>CONTENTS</p>
-      <a href="#setup">적용 방법</a>
-      <a href="#class">수업용 설정</a>
-      <a href="#research">연구용 설정</a>
-      <a href="#questions">추가 채팅 질문</a>
-      <a href="#eye">안목: 잘 고르기</a>
+      <a href="#setup">A. 화면으로 익히기</a>
+      <a href="#class">B. 수업용 설정</a>
+      <a href="#research">C. 연구용 설정</a>
+      <a href="#recipes">D. 교실 활용 레시피</a>
+      <a href="#questions">E. 추가 채팅 질문</a>
+      <a href="#eye">F. 프롬프트보다 안목</a>
     </nav>
 
     <main>
-      <section class="tip-block reveal" id="setup">
-        <h2><span class="mono">A</span>적용 방법</h2>
-        <p class="desc">세 단계면 노트북의 답변 방식이 바뀝니다.</p>
-        <div class="steps">
-          <div><b>STEP 1</b>교과서 PDF·지도서·연구자료를 노트북 소스로 업로드합니다.</div>
-          <div><b>STEP 2</b>채팅 창 오른쪽 위 설정에서 ‘맞춤형 채팅 설정’을 엽니다.</div>
-          <div><b>STEP 3</b>아래 프롬프트를 복사해 붙여 넣고 저장합니다.</div>
+      <section class="tip-block tour-block" id="setup">
+        <h2><span class="mono">A</span>화면으로 익히기</h2>
+        <p class="desc">실제 Gemini Notebook 화면 구성을 그대로 옮겼습니다. 번호를 누르거나 ‘다음’으로 넘기며 따라 해 보세요.</p>
+
+        <div class="nb-stage" id="nb-stage">
+          <div class="nb" id="nb">
+            <!-- 상단 바 -->
+            <div class="nb-top">
+              <div class="nb-title"><span class="nb-logo" aria-hidden="true"></span>5학년 사회_2단원</div>
+              <div class="nb-top-r">
+                <span class="nb-btn tgt" data-step="1">＋ 노트북 만들기<span class="hs">1</span></span>
+                <span class="nb-btn tgt" data-step="8">공유<span class="hs">8</span></span>
+                <span class="nb-ic">⋮</span><span class="nb-ic">⚙</span>
+                <span class="nb-avatar" aria-hidden="true"></span>
+              </div>
+            </div>
+
+            <div class="nb-body">
+              <!-- 출처 -->
+              <div class="nb-panel nb-src">
+                <div class="nb-ph">출처</div>
+                <div class="nb-row2 tgt" data-step="2">
+                  <span class="nb-pill">＋ 소스 추가</span><span class="nb-pill">＋ 메모 만들기</span><span class="hs">2</span>
+                </div>
+                <div class="nb-search tgt" data-step="3">
+                  <span class="nb-ph-text">웹에서 새 소스를 검색하세요</span>
+                  <div class="nb-search-r"><span class="nb-chip">🌐 웹 ▾</span><span class="nb-chip">✦ Fast Research ▾</span><span class="nb-go">→</span></div>
+                  <span class="hs">3</span>
+                </div>
+                <div class="nb-list tgt" data-step="4">
+                  <div class="nb-li head"><span>모두 선택</span><i class="ck"></i></div>
+                  <div class="nb-li"><span class="ti pdf">PDF</span><span>사회 5-2 교과서 2단원.pdf</span><i class="ck"></i></div>
+                  <div class="nb-li"><span class="ti pdf">PDF</span><span>사회 교사용 지도서 2단원.pdf</span><i class="ck"></i></div>
+                  <div class="nb-li"><span class="ti yt">▶</span><span>조선의 과학 기술 이야기</span><i class="ck"></i></div>
+                  <div class="nb-li"><span class="ti web">WEB</span><span>박물관 교육 자료 페이지</span><i class="ck off"></i></div>
+                  <div class="nb-li"><span class="ti doc">DOC</span><span>우리 반 활동지 모음</span><i class="ck"></i></div>
+                  <span class="hs">4</span>
+                </div>
+              </div>
+
+              <!-- 채팅 -->
+              <div class="nb-panel nb-chat">
+                <div class="nb-hero">
+                  <b>5학년 사회_2단원</b><small>소스 5개 · 2026. 12. 3.</small>
+                </div>
+                <div class="nb-answer tgt" data-step="6">
+                  <p>조선 전기에는 측우기와 앙부일구 같은 과학 기구가 만들어졌습니다 <span class="cite">1</span>. 백성의 농사를 돕기 위한 목적이 컸습니다 <span class="cite">2</span>.</p>
+                  <div class="nb-acts"><span class="nb-save">📌 메모에 저장</span><span>⧉</span><span>👍</span><span>👎</span></div>
+                  <span class="hs">6</span>
+                </div>
+                <div class="nb-sugg">
+                  <span>측우기는 왜 만들었을까?</span><span>앙부일구는 어떻게 쓰였을까?</span><span>오늘날과 비교하면?</span>
+                </div>
+                <div class="nb-input tgt" data-step="5">
+                  <span class="nb-tune" aria-hidden="true">⚟</span>
+                  <span class="nb-ph-text">질문하거나 창작하세요</span>
+                  <span class="nb-count">소스 4개</span><span class="nb-send">↑</span>
+                  <span class="hs">5</span>
+                </div>
+                <div class="nb-foot">Gemini Notebook은 실수를 할 수 있으니 다시 한번 확인하세요.</div>
+              </div>
+
+              <!-- 스튜디오 -->
+              <div class="nb-panel nb-studio">
+                <div class="nb-ph">스튜디오</div>
+                <div class="nb-grid tgt" data-step="7">
+                  <span>🎧 AI 오디오 오버뷰</span><span>▭ 슬라이드 자료</span>
+                  <span>▶ 동영상 개요</span><span>⌘ 마인드맵</span>
+                  <span>▤ 보고서</span><span>❐ 플래시카드</span>
+                  <span>? 퀴즈</span><span>▥ 인포그래픽</span>
+                  <span>▦ 데이터 테이블</span>
+                  <span class="hs">7</span>
+                </div>
+                <div class="nb-empty">스튜디오 출력이 여기에 저장됩니다</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 단계 안내 -->
+        <div class="tour">
+          <div class="tour-steps" role="tablist" aria-label="따라하기 단계"></div>
+          <div class="tour-card card" aria-live="polite">
+            <div class="tour-meta"><span class="mono tour-no">STEP 1 / 8</span><span class="tour-where"></span></div>
+            <h3 class="tour-title"></h3>
+            <p class="tour-desc"></p>
+            <ul class="tour-do"></ul>
+            <div class="tour-tip"></div>
+            <div class="tour-nav">
+              <button class="btn btn-line btn-sm" id="tour-prev">이전</button>
+              <button class="btn btn-primary btn-sm" id="tour-next">다음</button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -105,8 +192,57 @@
         </article>
       </section>
 
+      <section class="tip-block reveal" id="recipes">
+        <h2><span class="mono">D</span>교실 활용 레시피</h2>
+        <p class="desc">초등 교실에서 바로 써 볼 수 있는 여섯 가지입니다. <b>어떤 소스를 넣고, 무엇을 누르고, 무엇을 적을지</b>만 따라 하면 됩니다.</p>
+        <div class="recipes">
+          <article class="card rc">
+            <div class="rc-top"><span class="rc-no mono">R1</span><span class="chip">수업 도입</span></div>
+            <h3>단원 도입 ‘5분 라디오’</h3>
+            <dl class="rc-meta"><div><dt>소스</dt><dd>교과서 단원 PDF</dd></div><div><dt>스튜디오</dt><dd>AI 오디오 오버뷰</dd></div></dl>
+            <p class="rc-say" id="r1">초등 5학년이 듣는다고 생각하고, 단원의 핵심 질문 하나로 시작해 5분 안에 끝내 주세요. 어려운 낱말은 쉬운 말로 풀어 주세요.</p>
+            <button class="copy-btn" data-copy="r1"><span class="label">복사</span></button>
+          </article>
+          <article class="card rc">
+            <div class="rc-top"><span class="rc-no mono">R2</span><span class="chip">형성평가</span></div>
+            <h3>교과서로 확인 퀴즈</h3>
+            <dl class="rc-meta"><div><dt>소스</dt><dd>오늘 차시 교과서 쪽</dd></div><div><dt>스튜디오</dt><dd>퀴즈 · 플래시카드</dd></div></dl>
+            <p class="rc-say" id="r2">오늘 차시 학습 목표만 다루는 문항 8개를 만들어 주세요. 쉬움 3, 보통 3, 어려움 2로 하고, 해설은 5학년 눈높이로 써 주세요.</p>
+            <button class="copy-btn" data-copy="r2"><span class="label">복사</span></button>
+          </article>
+          <article class="card rc">
+            <div class="rc-top"><span class="rc-no mono">R3</span><span class="chip">개념 정리</span></div>
+            <h3>한눈에 보는 개념 지도</h3>
+            <dl class="rc-meta"><div><dt>소스</dt><dd>교과서 + 지도서</dd></div><div><dt>스튜디오</dt><dd>마인드맵 · 인포그래픽</dd></div></dl>
+            <p class="rc-say" id="r3">이 단원의 핵심 개념 5개와 서로의 관계를 정리해 주세요. 각 개념에 학생이 떠올릴 생활 속 예시를 하나씩 붙여 주세요.</p>
+            <button class="copy-btn" data-copy="r3"><span class="label">복사</span></button>
+          </article>
+          <article class="card rc">
+            <div class="rc-top"><span class="rc-no mono">R4</span><span class="chip">질문 수업</span></div>
+            <h3>단계별 발문 설계</h3>
+            <dl class="rc-meta"><div><dt>소스</dt><dd>질문 수업 사례집 + 교과서</dd></div><div><dt>스튜디오</dt><dd>채팅 → 슬라이드 자료</dd></div></dl>
+            <p class="rc-say" id="r4">도입·전개·정리 단계별로 교사 발문과 예상 학생 질문을 표로 만들어 주세요. 사실 질문에서 시작해 이유를 묻는 질문, 우리 삶과 잇는 질문으로 깊어지게 해 주세요.</p>
+            <button class="copy-btn" data-copy="r4"><span class="label">복사</span></button>
+          </article>
+          <article class="card rc">
+            <div class="rc-top"><span class="rc-no mono">R5</span><span class="chip">업무</span></div>
+            <h3>가정통신문 초안</h3>
+            <dl class="rc-meta"><div><dt>소스</dt><dd>행사 공문 · 학교 교육계획</dd></div><div><dt>스튜디오</dt><dd>채팅</dd></div></dl>
+            <p class="rc-say" id="r5">학부모님께 보내는 안내문을 A4 반 장 분량으로 써 주세요. 날짜·장소·준비물·유의사항은 표로 정리하고, 공문에 없는 내용은 쓰지 마세요.</p>
+            <button class="copy-btn" data-copy="r5"><span class="label">복사</span></button>
+          </article>
+          <article class="card rc">
+            <div class="rc-top"><span class="rc-no mono">R6</span><span class="chip">연수·연구</span></div>
+            <h3>두꺼운 연수 자료, 한 장으로</h3>
+            <dl class="rc-meta"><div><dt>소스</dt><dd>연수·장학 자료집 PDF</dd></div><div><dt>스튜디오</dt><dd>보고서 · 채팅</dd></div></dl>
+            <p class="rc-say" id="r6">이 자료에서 다음 주 우리 교실에 바로 써 볼 수 있는 실천 아이디어 5가지를 뽑아 주세요. 각 아이디어에 출처 쪽수와 준비물을 함께 적어 주세요.</p>
+            <button class="copy-btn" data-copy="r6"><span class="label">복사</span></button>
+          </article>
+        </div>
+      </section>
+
       <section class="tip-block reveal" id="questions">
-        <h2><span class="mono">D</span>추가 채팅 질문</h2>
+        <h2><span class="mono">E</span>추가 채팅 질문</h2>
         <p class="desc">연구용 설정을 마친 뒤 채팅 창에 그대로 붙여 넣어 보세요.</p>
         <div class="q-list">
           <article class="card q-item">
@@ -134,7 +270,7 @@
       </section>
 
       <section class="tip-block reveal" id="eye">
-        <h2><span class="mono">E</span>프롬프트보다 안목</h2>
+        <h2><span class="mono">F</span>프롬프트보다 안목</h2>
         <p class="desc">요즘 모델은 대충 물어도 잘 알아듣습니다. 차이를 만드는 것은 문장이 아니라 <b>맥락·고르기·다듬기</b>입니다.</p>
 
         <div class="shift card">
@@ -210,10 +346,11 @@
   <footer class="footer">
     <div class="container">
       <span><b>DX Roadshow</b> · Google for Education</span>
-      <span>부산광역시교육청 교사 연수 웹교안</span>
+      <span class="made-by">Made by. <b>똑지나쌤</b></span>
     </div>
   </footer>
 
   <script src="assets/main.js"></script>
+  <script src="assets/tour.js"></script>
 </body>
 </html>

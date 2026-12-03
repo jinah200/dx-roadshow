@@ -5,7 +5,7 @@ Google for Education · DX Roadshow 연수용 웹교안입니다. (부산광역�
 | 페이지 | 파일 | 내용 |
 |---|---|---|
 | 01 Welcome | `index.html` | 흐름도 히어로 + 실시간 사전 설문 + 결과 발표 화면(QR) + 핵심 5원칙 + 40분 로드맵·강의 타이머 |
-| 02 Tip | `tip.html` | 맞춤형 채팅 설정, 추가 질문, 안목(잘 고르기) 가이드 (복사 버튼) |
+| 02 Tip | `tip.html` | Gemini Notebook 화면 따라하기(8단계), 맞춤형 채팅 설정, 교실 활용 레시피 6가지, 추가 질문, 안목 가이드 |
 | 03 프롬프트 웹앱 | `app.html` → `app/` | Notebook Studio Lab 핵심 기능 + 안목 체크리스트 서랍 |
 
 ```
