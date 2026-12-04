@@ -6,7 +6,7 @@
   <title>Gemini & Gemini Notebook 딥다이브 · DX Roadshow</title>
   <meta name="description" content="생성형 AI 실전 적용: Gemini & Gemini Notebook 딥다이브 — 강의 보조교재" />
   <meta property="og:title" content="Gemini & Gemini Notebook 딥다이브" />
-  <meta property="og:description" content="슬라이드와 함께 보는 보조교재. 필요한 프롬프트는 복사 버튼으로." />
+  <meta property="og:description" content="강의와 함께 보는 보조교재. 선택지를 눌러 내 수업에 맞는 프롬프트를 만드세요." />
   <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b1220'/><path d='M9 10.5c2.4-1 4.8-1 7 .6 2.2-1.6 4.6-1.6 7-.6v11c-2.4-1-4.8-1-7 .6-2.2-1.6-4.6-1.6-7-.6z' fill='none' stroke='white' stroke-width='1.8' stroke-linejoin='round'/></svg>" />
   <link rel="stylesheet" href="assets/style.css" />
@@ -28,7 +28,8 @@
         <li><a href="#s5"><i>5</i>스튜디오</a></li>
         <li><a href="#s6"><i>6</i>프롬프트</a></li>
         <li><a href="#s7"><i>7</i>챗봇</a></li>
-        <li><a href="#s8"><i>8</i>마무리</a></li>
+        <li><a href="#s8"><i>8</i>정리</a></li>
+        <li><a href="#appendix"><i>+</i>부록</a></li>
       </ul>
       <div class="nav-tools">
         <button class="tool-btn" id="font-toggle" aria-pressed="false" title="글자 크게">가<sup>+</sup></button>
@@ -37,13 +38,13 @@
     </div>
   </nav>
 
-  <!-- 0. 표지 -->
+  <!-- 표지 -->
   <header class="cover" id="top">
     <div class="container cover-inner">
       <div>
         <p class="eyebrow"><span class="dots"><i></i><i></i><i></i><i></i></span>Google for Education · DX Roadshow</p>
         <h1>생성형 AI 실전 적용<br /><span>Gemini &amp; Gemini Notebook 딥다이브</span></h1>
-        <p class="cover-lead">슬라이드와 함께 보는 보조교재입니다.<br />강의 순서대로 정리했고, 필요한 프롬프트는 <b>복사 버튼</b> 하나로 가져갈 수 있습니다.</p>
+        <p class="cover-lead">강의와 함께 보는 보조교재입니다.<br />모든 프롬프트는 <b>선택지를 눌러 내 수업에 맞게</b> 바꾼 뒤 복사할 수 있습니다.</p>
         <p class="cover-meta">2026. 12. 5. (토) · 벡스코</p>
       </div>
       <ol class="toc card" aria-label="목차">
@@ -54,7 +55,8 @@
         <li><a href="#s5"><span>5</span>스튜디오 출력</a></li>
         <li><a href="#s6"><span>6</span>요즘 프롬프트</a></li>
         <li><a href="#s7"><span>7</span>내 수업 챗봇</a></li>
-        <li><a href="#s8"><span>8</span>결정은 교사의 몫</a></li>
+        <li><a href="#s8"><span>8</span>정리</a></li>
+        <li><a href="#appendix"><span>+</span>부록 · 프롬프트 웹앱</a></li>
       </ol>
     </div>
   </header>
@@ -63,24 +65,11 @@
 
     <!-- 1 -->
     <section class="sec" id="s1">
-      <div class="sec-head"><span class="no">1</span><div><h2>도와주세요 Gemini</h2><p class="slide">슬라이드 6–7</p></div></div>
-
+      <div class="sec-head"><span class="no">1</span><h2>도와주세요 Gemini</h2></div>
       <div class="grid3">
-        <div class="card tool">
-          <span class="tag blue">핵심</span>
-          <h3>Gemini Notebook</h3>
-          <p>내가 준 자료 안에서만 대답하는 AI</p>
-        </div>
-        <div class="card tool">
-          <span class="tag">생성</span>
-          <h3>Gemini</h3>
-          <p>음악, 영상, 이미지 등 다재다능한 생성형 AI</p>
-        </div>
-        <div class="card tool">
-          <span class="tag">선택</span>
-          <h3>구글 Sites</h3>
-          <p>내가 생성한 결과물을 정리해 주는 포트폴리오</p>
-        </div>
+        <div class="card tool"><span class="tag blue">핵심</span><h3>Gemini Notebook</h3><p>내가 준 자료 안에서만 대답하는 AI</p></div>
+        <div class="card tool"><span class="tag">생성</span><h3>Gemini</h3><p>음악, 영상, 이미지 등 다재다능한 생성형 AI</p></div>
+        <div class="card tool"><span class="tag">선택</span><h3>구글 Sites</h3><p>내가 생성한 결과물을 정리해 주는 포트폴리오</p></div>
       </div>
       <p class="note">Google 교육용 노트북인 크롬북이 있다면, Gemini와 Gemini Notebook을 연동해 더 빠르고 안전하게 활용할 수 있습니다.</p>
 
@@ -98,115 +87,126 @@
 
     <!-- 2 -->
     <section class="sec" id="s2">
-      <div class="sec-head"><span class="no">2</span><div><h2>질문의 두 방향</h2><p class="slide">슬라이드 8–9</p></div></div>
-      <div class="grid2">
-        <article class="card prompt">
-          <div class="prompt-top"><span class="tag blue">수렴적 탐구</span><small>정답 · 핵심 도출</small></div>
-          <p class="prompt-text" id="p-conv">이 문서들의 공통적인 핵심은 뭐야?</p>
-          <button class="copy" data-copy="p-conv">복사</button>
-        </article>
-        <article class="card prompt">
-          <div class="prompt-top"><span class="tag green">발산적 탐구</span><small>해답 · 아이디어 확장</small></div>
-          <p class="prompt-text" id="p-div">이 주제를 가지고 학생들이 좋아할 만한 5가지 색다른 활동을 제안해줘.</p>
-          <button class="copy" data-copy="p-div">복사</button>
-        </article>
+      <div class="sec-head"><span class="no">2</span><h2>질문의 두 방향</h2></div>
+      <p class="lead">같은 자료라도 질문의 방향에 따라 답이 달라집니다. 선택지를 눌러 내 질문으로 바꿔 보세요.</p>
+      <div class="grid2 builders2">
+        <div class="builder card" data-builder="conv" data-title="수렴적 탐구 · 정답과 핵심 도출"></div>
+        <div class="builder card" data-builder="div" data-title="발산적 탐구 · 아이디어 확장"></div>
       </div>
     </section>
 
     <!-- 3 -->
     <section class="sec" id="s3">
-      <div class="sec-head"><span class="no">3</span><div><h2>Gemini Notebook의 구조</h2><p class="slide">슬라이드 10</p></div></div>
+      <div class="sec-head"><span class="no">3</span><h2>Gemini Notebook의 구조</h2></div>
+      <div class="gn-stage" data-fit="980">
+        <div class="gn">
+          <div class="gn-top">
+            <div class="gn-title"><span class="gn-logo" aria-hidden="true"></span><span class="hl">5학년 사회 2단원<em class="mk">2</em></span></div>
+            <div class="gn-top-r"><span>＋ 노트북 만들기</span><span class="hl pill">⇪ 공유<em class="mk">5</em></span><span class="ic">⋮</span><span class="ic">⚙</span><span class="gn-av"></span></div>
+          </div>
+          <div class="gn-body">
+            <div class="gn-panel">
+              <div class="gn-ph">출처</div>
+              <div class="gn-pill hl">＋ 소스 추가<em class="mk">1</em></div>
+              <div class="gn-search">웹에서 새 소스를 검색하세요<div><span>🌐 웹 ▾</span><span>Fast Research ▾</span></div></div>
+              <div class="gn-li head"><span>모두 선택</span><i class="ck"></i></div>
+              <div class="gn-li"><b class="ti pdf">PDF</b><span>사회 5-2 교과서 2단원</span><i class="ck"></i></div>
+              <div class="gn-li"><b class="ti pdf">PDF</b><span>사회 교사용 지도서</span><i class="ck"></i></div>
+              <div class="gn-li"><b class="ti yt">▶</b><span>조선의 과학 기술 영상</span><i class="ck"></i></div>
+            </div>
+            <div class="gn-panel gn-chat">
+              <div class="gn-hero"><b>5학년 사회 2단원</b><small>소스 3개</small></div>
+              <p class="gn-ans">조선 전기에는 측우기와 앙부일구 같은 과학 기구가 만들어졌습니다 <span class="cite">1</span>.</p>
+              <div class="gn-acts"><span>📌 메모에 저장</span><span>⧉</span><span>👍</span><span>👎</span></div>
+              <div class="gn-input hl"><span class="tune">⚟</span><span class="ph">질문하거나 창작하세요</span><span class="cnt">소스 3개</span><span class="send">↑</span><em class="mk">3</em></div>
+            </div>
+            <div class="gn-panel">
+              <div class="gn-ph">스튜디오</div>
+              <div class="gn-grid hl">
+                <span>AI 오디오 오버뷰</span><span>슬라이드 자료</span><span>동영상 개요</span><span>마인드맵</span><span>보고서</span><span>플래시카드</span><span>퀴즈</span><span>인포그래픽</span>
+                <em class="mk">4</em>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
       <ol class="steps">
-        <li class="key"><span>STEP 1</span><b>소스 업로드</b><small>가장 먼저, 자료를 올립니다</small></li>
-        <li><span>STEP 2</span><b>이름 자동 지정</b><small>새로고침하면 노트북 이름이 자동으로 정해집니다</small></li>
-        <li><span>STEP 3</span><b>자료에 질문</b><small>채팅창에서 스튜디오 기능도 바로 체험할 수 있습니다</small></li>
-        <li><span>STEP 4</span><b>스튜디오</b><small>오디오 개요, 학습 가이드 등 결과물 생성 (선택)</small></li>
-        <li><span>STEP 5</span><b>공유</b><small>동료 또는 학생과 노트북 공유 (선택)</small></li>
+        <li class="key"><span>1</span><b>소스 업로드</b><small>가장 먼저, 자료를 올립니다</small></li>
+        <li><span>2</span><b>이름 자동 지정</b><small>새로고침하면 노트북 이름이 자동으로 정해집니다</small></li>
+        <li><span>3</span><b>자료에 질문</b><small>채팅창에서 스튜디오 기능도 바로 체험할 수 있습니다</small></li>
+        <li><span>4</span><b>스튜디오</b><small>오디오 오버뷰, 보고서 등 결과물 생성 (선택)</small></li>
+        <li><span>5</span><b>공유</b><small>동료 또는 학생과 노트북 공유 (선택)</small></li>
       </ol>
     </section>
 
     <!-- 4 -->
     <section class="sec" id="s4">
-      <div class="sec-head"><span class="no">4</span><div><h2>채팅 맞춤설정</h2><p class="slide">슬라이드 13</p></div></div>
-      <p class="lead">입력창 왼쪽 설정 아이콘을 누르고 아래 문장을 붙여 넣으면, 이 노트북의 답변 방식이 정해집니다.</p>
-      <article class="card prompt big">
-        <div class="prompt-top"><span class="tag blue">채팅 맞춤설정</span><small>초등 5학년 수업 설계</small></div>
-        <p class="prompt-text" id="p-chat">당신은 초등학교 5학년 담임 교사를 돕는 수업 설계 전문가입니다. 모든 답변은 2022 개정 교육과정 성취기준에 근거하여 작성하세요. 학생 수준은 초등학교 5학년이며, 어렵거나 생소한 용어는 쉽게 풀어서 설명하세요. 소스에 없는 내용을 추론할 경우 ‘추론’이라고 명시하고, 소스 내 근거를 반드시 함께 제시하세요.</p>
-        <button class="copy" data-copy="p-chat">복사</button>
-      </article>
-      <p class="note">학년·교과만 바꾸면 그대로 쓸 수 있습니다.</p>
+      <div class="sec-head"><span class="no">4</span><h2>채팅 맞춤설정</h2></div>
+      <div class="howto">
+        <div class="gn-input solo">
+          <span class="tune on">⚟<em class="mk">✓</em></span><span class="ph">질문하거나 창작하세요</span><span class="cnt">소스 3개</span><span class="send">↑</span>
+        </div>
+        <p>입력창 왼쪽 <b>⚟ 아이콘</b>을 누르고 완성된 문장을 붙여 넣으면, 이 노트북의 답변 방식이 정해집니다.</p>
+      </div>
+      <div class="builder card" data-builder="chat" data-title="채팅 맞춤설정 만들기"></div>
     </section>
 
     <!-- 5 -->
     <section class="sec" id="s5">
-      <div class="sec-head"><span class="no">5</span><div><h2>스튜디오 출력하기</h2><p class="slide">슬라이드 17–22 · 26–29</p></div></div>
-      <div class="callout soft">
-        <b>프롬프트의 중요성</b>
-        같은 자료라도 기본 출력보다 <b>맞춤 프롬프트</b>를 넣은 출력이 훨씬 좋아집니다. 스튜디오 버튼을 바로 누르지 말고, 맞춤설정에 아래 문장을 넣어 보세요.
-      </div>
+      <div class="sec-head"><span class="no">5</span><h2>스튜디오 출력하기</h2></div>
+      <p class="lead">같은 자료라도 기본 출력보다 <b>맞춤 프롬프트</b>를 넣은 출력이 훨씬 좋아집니다. 산출물을 고르고, 선택지를 눌러 맞춤설정 문장을 만드세요.</p>
 
-      <div class="tabs card" data-tabs>
-        <div class="tab-list" role="tablist" aria-label="스튜디오 출력">
-          <button role="tab" aria-selected="true" aria-controls="t1" id="tb1">브리핑 문서</button>
-          <button role="tab" aria-selected="false" aria-controls="t2" id="tb2">학습 가이드</button>
-          <button role="tab" aria-selected="false" aria-controls="t3" id="tb3">플래시카드</button>
-          <button role="tab" aria-selected="false" aria-controls="t4" id="tb4">슬라이드 자료</button>
-          <button role="tab" aria-selected="false" aria-controls="t5" id="tb5">인포그래픽</button>
+      <div class="studio-wrap" data-tabs>
+        <div class="studio-main card">
+          <div class="tab-list" role="tablist" aria-label="스튜디오 출력">
+            <button role="tab" aria-selected="true" aria-controls="t1" id="tb1" data-studio="보고서">브리핑 문서</button>
+            <button role="tab" aria-selected="false" aria-controls="t2" id="tb2" data-studio="보고서">학습 가이드</button>
+            <button role="tab" aria-selected="false" aria-controls="t3" id="tb3" data-studio="플래시카드">플래시카드</button>
+            <button role="tab" aria-selected="false" aria-controls="t4" id="tb4" data-studio="슬라이드 자료">슬라이드 자료</button>
+            <button role="tab" aria-selected="false" aria-controls="t5" id="tb5" data-studio="인포그래픽">인포그래픽</button>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="t1" aria-labelledby="tb1">
+            <p class="where">스튜디오 › 보고서 › <b>브리핑 문서</b></p>
+            <div class="builder flat" data-builder="brief"></div>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="t2" aria-labelledby="tb2" hidden>
+            <p class="where">스튜디오 › 보고서 › <b>학습 가이드</b></p>
+            <div class="builder flat" data-builder="guide"></div>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="t3" aria-labelledby="tb3" hidden>
+            <p class="where">스튜디오 › <b>플래시카드</b> › 맞춤설정</p>
+            <div class="builder flat" data-builder="flash"></div>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="t4" aria-labelledby="tb4" hidden>
+            <p class="where">스튜디오 › <b>슬라이드 자료</b> › 맞춤설정</p>
+            <div class="builder flat" data-builder="slide"></div>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="t5" aria-labelledby="tb5" hidden>
+            <p class="where">스튜디오 › <b>인포그래픽</b> › 맞춤설정</p>
+            <div class="builder flat" data-builder="info"></div>
+          </div>
         </div>
 
-        <div class="tab-panel" role="tabpanel" id="t1" aria-labelledby="tb1">
-          <p class="where">스튜디오 › 보고서 › <b>브리핑 문서</b> <span class="slide">슬라이드 17</span></p>
-          <p class="prompt-text" id="p-brief">1. 업로드한 교과서 단원을 초등학교 5학년이 이해할 수 있는 쉬운 말로 정리해줘.
-2. 이 단원에서 꼭 알아야 할 핵심 내용 5가지를 한 문장씩 정리해줘.
-3. 마지막에 '오늘의 핵심 한 줄'로 단원 전체를 한 문장으로 요약해줘.</p>
-          <button class="copy" data-copy="p-brief">복사</button>
-        </div>
-
-        <div class="tab-panel" role="tabpanel" id="t2" aria-labelledby="tb2" hidden>
-          <p class="where">스튜디오 › 보고서 › <b>학습 가이드</b> <span class="slide">슬라이드 18</span></p>
-          <p class="prompt-text" id="p-guide">초등학교 눈높이의 정의와 쉬운 예시 한 문장을 함께 넣어줘.</p>
-          <button class="copy" data-copy="p-guide">복사</button>
-        </div>
-
-        <div class="tab-panel" role="tabpanel" id="t3" aria-labelledby="tb3" hidden>
-          <p class="where">스튜디오 › <b>플래시카드</b> <span class="slide">슬라이드 19</span></p>
-          <p class="prompt-text" id="p-flash">업로드한 교과서 단원으로 초등학교 5학년 복습용 플래시카드 10장을 만들어줘.
-1. 각 시대별로 대표적인 사건이나 인물을 정리해줘.
-2. 초등학생이 이해할 수 있는 쉬운 말로 써줘.
-3. 각 시대별로 흐름을 알 수 있는 중요한 유물, 유적에 대한 퀴즈도 만들어줘.</p>
-          <button class="copy" data-copy="p-flash">복사</button>
-        </div>
-
-        <div class="tab-panel" role="tabpanel" id="t4" aria-labelledby="tb4" hidden>
-          <p class="where">스튜디오 › <b>슬라이드 자료</b> › 맞춤설정 <span class="slide">슬라이드 20–21</span></p>
-          <p class="prompt-text" id="p-slide">교육자료 슬라이드를 다음 개요에 맞게 만들어줘.
-1. 스타일은 깔끔하고 세련되면서 약간의 귀여움을 추가한 스타일
-2. 텍스트는 크게 처리하고 이미지는 어울리게 매칭해줘.
-3. 우측 하단 영역은 모든 슬라이드에서 동일한 단색으로 처리해줘. (슬라이드 번호를 넣어줘)
-&lt;개요&gt;</p>
-          <button class="copy" data-copy="p-slide">복사</button>
-          <p class="hint">&lt;개요&gt; 자리에 수업 흐름을 적어 넣으세요.</p>
-        </div>
-
-        <div class="tab-panel" role="tabpanel" id="t5" aria-labelledby="tb5" hidden>
-          <p class="where">스튜디오 › <b>인포그래픽</b> › 맞춤설정 <span class="slide">슬라이드 26–29</span></p>
-          <p class="prompt-text" id="p-info">&lt;첨부 PDF&gt;의 핵심 내용을 &lt;학생들이 한눈에 이해할 수 있도록&gt; 가로형 인포그래픽 구조로 정리해 주세요.
-학생들이 좋아하는 귀여운 캐릭터 [원하는 캐릭터]로 제작해주세요.
-1. 메인 제목: (강렬하고 짧게)
-2. 한 줄 요약: (전체 내용을 관통하는 핵심 문장)
-3. 짧은 설명: (초등학생도 이해할 수 있는 1~2줄 문장)
-추천 아이콘/이미지 키워드
-- 하단 강조 포인트: 학생들이 꼭 기억해야 할 주의사항이나 핵심 단어 1개
-[제약사항] 모든 텍스트는 군더더기 없이 담백하고 명확한 어조로 작성해 주세요.</p>
-          <button class="copy" data-copy="p-info">복사</button>
-          <p class="hint">[원하는 캐릭터] 자리는 직접 만든 캐릭터나 일반적인 동물 등으로 바꿔 넣으세요.</p>
-        </div>
+        <aside class="studio-mock" aria-label="Gemini Notebook 스튜디오 화면">
+          <div class="sm-head"><span>스튜디오</span><i>▢</i></div>
+          <div class="sm-grid">
+            <span data-s="AI 오디오 오버뷰">AI 오디오 오버뷰</span>
+            <span data-s="슬라이드 자료">슬라이드 자료</span>
+            <span data-s="동영상 개요">동영상 개요</span>
+            <span data-s="마인드맵">마인드맵</span>
+            <span data-s="보고서">보고서 <small>New!</small></span>
+            <span data-s="플래시카드">플래시카드</span>
+            <span data-s="퀴즈">퀴즈</span>
+            <span data-s="인포그래픽">인포그래픽</span>
+          </div>
+          <p class="sm-cap">이 버튼의 <b>맞춤설정</b>에 붙여 넣습니다</p>
+        </aside>
       </div>
     </section>
 
     <!-- 6 -->
     <section class="sec" id="s6">
-      <div class="sec-head"><span class="no">6</span><div><h2>요즘 프롬프트</h2><p class="slide">슬라이드 23 · 25</p></div></div>
+      <div class="sec-head"><span class="no">6</span><h2>요즘 프롬프트</h2></div>
       <p class="lead">길고 정교한 공식을 외우는 시대는 지났습니다. 이제는 <b>목적을 말하고, 맡기고, 고릅니다.</b></p>
       <ol class="flow4">
         <li><span>1</span><b>목적만 분명히</b><small>누구에게, 무엇을 위해</small></li>
@@ -214,45 +214,72 @@
         <li><span>3</span><b>스킬로 저장</b><small>잘 된 방식은 다시 쓴다</small></li>
         <li><span>4</span><b>보고 고친다</b><small>결과를 보고 고르고 다듬는다</small></li>
       </ol>
-      <div class="grid2">
-        <article class="card prompt">
-          <div class="prompt-top"><span class="tag blue">Gemini에게 묻기</span><small>슬라이드 23</small></div>
-          <p class="prompt-text" id="p-ask">Gemini Notebook에서 인포그래픽을 잘 만들게 하고자 하려면 어떻게 프롬프트를 넣으면 좋을까요?</p>
-          <button class="copy" data-copy="p-ask">복사</button>
-        </article>
-        <article class="card prompt">
-          <div class="prompt-top"><span class="tag blue">Gemini에서 스킬 만들기</span><small>슬라이드 25</small></div>
-          <p class="prompt-text" id="p-skill">Gemini Notebook에서 슬라이드를 효과적으로 생성하기 위한 프롬프트를 제작하는 스킬을 제작해주세요.</p>
-          <button class="copy" data-copy="p-skill">복사</button>
-        </article>
+      <div class="grid2 builders2">
+        <div class="builder card" data-builder="ask" data-title="Gemini에게 묻기"></div>
+        <div class="builder card" data-builder="skill" data-title="Gemini에서 스킬 만들기"></div>
       </div>
     </section>
 
     <!-- 7 -->
     <section class="sec" id="s7">
-      <div class="sec-head"><span class="no">7</span><div><h2>내 수업 맞춤형 챗봇 만들기</h2><p class="slide">슬라이드 30–31</p></div></div>
-      <ol class="steps three">
-        <li><span>STEP 1</span><b>오른쪽 위 ‘공유’</b><small>노트북 공유 창을 엽니다</small></li>
-        <li><span>STEP 2</span><b>노트북 액세스 ‘공개’</b><small>Gemini Notebook과 웹에서 누구나 찾을 수 있게 됩니다</small></li>
-        <li class="key"><span>STEP 3</span><b>‘채팅 뷰 링크 복사’</b><small>링크 복사 옆 ▾ 에서 고릅니다. 학생은 채팅만 사용합니다</small></li>
-      </ol>
-      <p class="note">학생은 링크로 들어와 선생님이 넣은 자료를 근거로 질문하고 답을 받습니다.</p>
+      <div class="sec-head"><span class="no">7</span><h2>내 수업 맞춤형 챗봇 만들기</h2></div>
+      <div class="share-wrap">
+        <div class="share-mock" aria-label="Gemini Notebook 공유 창">
+          <div class="sh-head"><span>⟨⟩ “내 수업” 공유</span><i>✕</i></div>
+          <div class="sh-input">사용자 및 그룹 추가</div>
+          <div class="sh-label">노트북 액세스</div>
+          <div class="sh-access hl"><span class="globe">🌐</span><div><b>공개 ▾</b><small>Gemini Notebook 및 웹에서 모든 사용자가 이 노트북을 찾을 수 있도록 허용합니다.</small></div><em class="mk">2</em></div>
+          <div class="sh-foot">
+            <span class="sh-link">🔗 링크 복사 <b>▾</b></span><span class="sh-save">저장</span>
+          </div>
+          <div class="sh-menu hl">💬 채팅 뷰 링크 복사<em class="mk">3</em></div>
+        </div>
+        <ol class="steps vertical">
+          <li><span>1</span><b>오른쪽 위 ‘공유’</b><small>노트북 공유 창을 엽니다</small></li>
+          <li><span>2</span><b>노트북 액세스 ‘공개’</b><small>Gemini Notebook과 웹에서 누구나 찾을 수 있게 됩니다</small></li>
+          <li class="key"><span>3</span><b>‘채팅 뷰 링크 복사’</b><small>링크 복사 옆 ▾ 에서 고릅니다. 학생은 이 링크로 채팅만 사용합니다</small></li>
+        </ol>
+      </div>
     </section>
 
     <!-- 8 -->
     <section class="sec" id="s8">
-      <div class="sec-head"><span class="no">8</span><div><h2>결정은 교사의 몫</h2><p class="slide">마무리</p></div></div>
-      <p class="lead">오늘 본 기능은 모두 <b>교사가 결정하는 순간</b>이었습니다.</p>
-      <div class="decide card">
-        <div class="d-row"><span class="d-q">무엇을 근거로 삼을지</span><span class="d-a">소스 선택</span><span class="d-s">슬라이드 11</span></div>
-        <div class="d-row"><span class="d-q">어떤 방식으로 답할지</span><span class="d-a">채팅 맞춤설정</span><span class="d-s">슬라이드 13</span></div>
-        <div class="d-row"><span class="d-q">맞는 답인지</span><span class="d-a">인용 번호로 원문 확인</span><span class="d-s">슬라이드 31</span></div>
-        <div class="d-row"><span class="d-q">무엇을 만들지</span><span class="d-a">스튜디오 맞춤설정</span><span class="d-s">슬라이드 20–23</span></div>
-        <div class="d-row"><span class="d-q">학생에게 무엇을 열지</span><span class="d-a">채팅만 공유</span><span class="d-s">슬라이드 30</span></div>
+      <div class="sec-head"><span class="no">8</span><h2>정리</h2></div>
+      <ol class="recap card">
+        <li><b>소스부터</b><span>자료를 먼저 올리면 노트북 이름까지 자동으로 정해집니다.</span></li>
+        <li><b>맞춤설정</b><span>채팅 맞춤설정으로 학년과 답변 방식을 한 번에 정해 둡니다.</span></li>
+        <li><b>질문</b><span>핵심을 모으는 질문과 아이디어를 넓히는 질문을 함께 씁니다.</span></li>
+        <li><b>스튜디오</b><span>버튼을 바로 누르기보다 맞춤설정에 내 수업에 맞는 문장을 넣습니다.</span></li>
+        <li><b>챗봇</b><span>채팅 뷰 링크로 내 수업 자료 기반 챗봇을 학생과 나눕니다.</span></li>
+      </ol>
+      <p class="note">이 페이지의 프롬프트는 강의 예시일 뿐입니다. 선택지를 바꿔 우리 반에 맞는 문장으로 만들어 쓰세요.</p>
+    </section>
+
+    <!-- 부록 -->
+    <section class="sec appendix" id="appendix">
+      <div class="sec-head"><span class="no">+</span><h2>부록 · Gemini Notebook 프롬프트 웹앱</h2></div>
+      <div class="app-card card">
+        <div class="app-intro">
+          <span class="tag blue">Notebook Studio Lab</span>
+          <h3>성취기준과 질문 유형만 고르면<br />스튜디오 맞춤설정 문장이 완성됩니다</h3>
+          <p>2022 개정 교육과정 성취기준과 질문·탐구 전략을 반영해, Gemini Notebook 스튜디오 9종에 바로 붙여 넣을 프롬프트를 만들어 주는 웹앱입니다.</p>
+          <a class="btn-open" href="app/index.html" target="_blank" rel="noopener">웹앱 열기 ↗</a>
+        </div>
+        <img class="app-shot" src="assets/app-preview.jpg" alt="프롬프트 웹앱 첫 화면" loading="lazy" />
       </div>
-      <blockquote class="closing">
-        <p>AI는 초안을 만들고,<br /><em>결정은 교사가 합니다.</em></p>
-      </blockquote>
+
+      <h3 class="sub">사용법</h3>
+      <ol class="usage">
+        <li><span>1</span><div><b>스튜디오 선택</b><p>만들 산출물을 고릅니다. AI 오디오 오버뷰, 동영상 개요, 슬라이드 자료, 인포그래픽, 보고서, 마인드맵, 데이터 테이블, 플래시카드, 퀴즈 중 하나입니다.</p></div></li>
+        <li><span>2</span><div><b>학년군 · 과목 · 학급 상황</b><p>학년군과 과목을 고르고, 대상 학생과 학급 상황을 선택하거나 직접 입력합니다.</p></div></li>
+        <li><span>3</span><div><b>성취기준 · 단원과 주제</b><p>성취기준을 고르면 단원과 주제가 자동으로 채워집니다. 노트북에 올린 출처 자료, 꼭 넣을 활동, 제외할 표현도 고를 수 있습니다.</p></div></li>
+        <li><span>4</span><div><b>탐구 단계 · 질문 유형</b><p>탐구 단계와 질문 유형을 고르면 질문·탐구 전략이 자동으로 반영됩니다.</p></div></li>
+        <li><span>5</span><div><b>복사해서 붙여 넣기</b><p>‘바로 복사해 쓸 완성 프롬프트’를 복사해, Gemini Notebook 스튜디오의 해당 산출물 맞춤설정에 붙여 넣습니다.</p></div></li>
+      </ol>
+      <div class="app-more">
+        <div><b>추천 템플릿</b><span>조건에 맞는 수업 템플릿과 단계별 루틴을 골라 쓸 수 있습니다.</span></div>
+        <div><b>내 보관함</b><span>만든 프롬프트를 저장해 두고 다시 꺼내 씁니다. 보관함은 지금 쓰는 브라우저에 저장됩니다.</span></div>
+      </div>
     </section>
   </main>
 
@@ -264,5 +291,6 @@
   </footer>
 
   <script src="assets/main.js"></script>
+  <script src="assets/builder.js"></script>
 </body>
 </html>

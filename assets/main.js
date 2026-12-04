@@ -52,21 +52,15 @@
       ta.remove(); return ok;
     }
   }
-  document.querySelectorAll('[data-copy]').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const src = document.getElementById(btn.dataset.copy);
-      if (!src) return;
-      const ok = await copyText(src.innerText.trim());
-      if (ok) {
-        btn.classList.add('done');
-        btn.textContent = '복사됨';
-        toast('복사했습니다. Gemini Notebook에 붙여 넣으세요.');
-        setTimeout(() => { btn.classList.remove('done'); btn.textContent = '복사'; }, 1500);
-      } else {
-        toast('복사하지 못했습니다. 직접 선택해 복사해 주세요.');
-      }
-    });
-  });
+  window.dxCopy = async function (text, btn) {
+    const ok = await copyText(String(text).trim());
+    if (ok) {
+      if (btn) { btn.classList.add('done'); btn.textContent = '복사됨'; setTimeout(() => { btn.classList.remove('done'); btn.textContent = '복사'; }, 1500); }
+      toast('복사했습니다. Gemini Notebook에 붙여 넣으세요.');
+    } else {
+      toast('복사하지 못했습니다. 직접 선택해 복사해 주세요.');
+    }
+  };
 
   /* Tabs */
   document.querySelectorAll('[data-tabs]').forEach((box) => {
@@ -80,7 +74,10 @@
         if (p) p.hidden = !on;
       });
       if (focus) t.focus();
+      const mock = box.querySelector('.studio-mock');
+      if (mock && t.dataset.studio) mock.querySelectorAll('[data-s]').forEach((x) => x.classList.toggle('on', x.dataset.s === t.dataset.studio));
     };
+    const first = tabs[0];
     tabs.forEach((t, i) => {
       t.tabIndex = i === 0 ? 0 : -1;
       t.addEventListener('click', () => show(t));
@@ -91,7 +88,23 @@
         if (n) { e.preventDefault(); show(n, true); }
       });
     });
+    if (first) show(first);
   });
+
+  /* Scale the screen mockups proportionally to fit the width */
+  const stages = [...document.querySelectorAll('[data-fit]')];
+  function fit() {
+    stages.forEach((st) => {
+      const inner = st.firstElementChild; const base = Number(st.dataset.fit) || 980;
+      const sc = Math.min(1, st.clientWidth / base);
+      inner.style.width = base + 'px';
+      inner.style.transform = `scale(${sc})`;
+      st.style.height = inner.offsetHeight * sc + 'px';
+    });
+  }
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+  fit();
 
   /* Highlight the current section in the nav */
   const navA = [...document.querySelectorAll('.nav-links a')];
