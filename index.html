@@ -32,6 +32,7 @@
         <li><a href="#appendix"><i>+</i>부록</a></li>
       </ul>
       <div class="nav-tools">
+        <button class="progress-chip" id="progress-chip" type="button" title="다음 미션으로 이동"><span class="pc-label">실습</span><b id="pc-count">0/8</b><span class="pc-bar"><i id="pc-fill"></i></span></button>
         <button class="tool-btn" id="font-toggle" aria-pressed="false" title="글자 크게">가<sup>+</sup></button>
         <button class="nav-toggle" aria-label="목차 열기" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
       </div>
@@ -53,7 +54,7 @@
         <li><a href="#s3"><span>3</span>노트북 구조</a></li>
         <li><a href="#s4"><span>4</span>채팅 맞춤설정</a></li>
         <li><a href="#s5"><span>5</span>스튜디오 출력</a></li>
-        <li><a href="#s6"><span>6</span>요즘 프롬프트</a></li>
+        <li><a href="#s6"><span>6</span>프롬프트 만들기</a></li>
         <li><a href="#s7"><span>7</span>내 수업 챗봇</a></li>
         <li><a href="#s8"><span>8</span>정리</a></li>
         <li><a href="#appendix"><span>+</span>부록 · 프롬프트 웹앱</a></li>
@@ -65,7 +66,47 @@
 
     <!-- 1 -->
     <section class="sec" id="s1">
-      <div class="sec-head"><span class="no">1</span><h2>도와주세요 Gemini</h2></div>
+      <div class="sec-head"><span class="no">1</span><div class="sh-t"><span class="pg">교안 p.6–7</span><h2>도와주세요 Gemini</h2></div><button class="mission" type="button" data-m="1" aria-pressed="false"><i></i>미션 완료</button></div>
+            <div class="hub card">
+        <div class="hub-head">
+          <div><span class="tag blue">실습 준비</span><h3>실습용 PDF 공유 자료</h3><p>오늘 실습에 쓸 자료입니다. 필요한 파일만 내려받아 Gemini Notebook 소스로 올리세요.</p></div>
+          <a class="btn-open" href="https://drive.google.com/drive/folders/1IESn8LEkYrAdX2Q5E8ENIANYrpyTmhKY?usp=sharing" target="_blank" rel="noopener">공유 폴더 열기 ↗</a>
+        </div>
+        <ul class="files">
+          <li class="file card">
+            <span class="f-ic">PDF</span>
+            <div class="f-body"><span class="f-tag">사회</span><b>초등 사회 5-2 교과서</b><small>비상교육 · 2단원 · 77MB</small></div>
+            <div class="f-act"><a href="https://drive.google.com/file/d/1fQhWjZUwDguWSVk_BmOwEcQjV17Cm8QV/view" target="_blank" rel="noopener">보기</a><a href="https://drive.google.com/uc?export=download&amp;id=1fQhWjZUwDguWSVk_BmOwEcQjV17Cm8QV" target="_blank" rel="noopener">다운로드</a></div>
+          </li>
+          <li class="file card">
+            <span class="f-ic">PDF</span>
+            <div class="f-body"><span class="f-tag">국어</span><b>국어 5-2 가 · 2단원</b><small>교과서 · 49MB</small></div>
+            <div class="f-act"><a href="https://drive.google.com/file/d/1Kp4EKevOM1CTwCQIkh5qSP45_nzAemg8/view" target="_blank" rel="noopener">보기</a><a href="https://drive.google.com/uc?export=download&amp;id=1Kp4EKevOM1CTwCQIkh5qSP45_nzAemg8" target="_blank" rel="noopener">다운로드</a></div>
+          </li>
+          <li class="file card">
+            <span class="f-ic">PDF</span>
+            <div class="f-body"><span class="f-tag">국어</span><b>국어 5-2 가 · 3단원</b><small>교과서 · 53MB</small></div>
+            <div class="f-act"><a href="https://drive.google.com/file/d/17dNlYlG10egF51lg_xn3qtl3fFRo1pNs/view" target="_blank" rel="noopener">보기</a><a href="https://drive.google.com/uc?export=download&amp;id=17dNlYlG10egF51lg_xn3qtl3fFRo1pNs" target="_blank" rel="noopener">다운로드</a></div>
+          </li>
+          <li class="file card">
+            <span class="f-ic">PDF</span>
+            <div class="f-body"><span class="f-tag">연구</span><b>탐구 질문 프로젝트 수업 가이드북</b><small>저학년편 · 중·고학년편 합본 · 31MB</small></div>
+            <div class="f-act"><a href="https://drive.google.com/file/d/1_MO_mZD2yzmfg-V5lA_i7qrAWmMn0gA5/view" target="_blank" rel="noopener">보기</a><a href="https://drive.google.com/uc?export=download&amp;id=1_MO_mZD2yzmfg-V5lA_i7qrAWmMn0gA5" target="_blank" rel="noopener">다운로드</a></div>
+          </li>
+          <li class="file card">
+            <span class="f-ic">PDF</span>
+            <div class="f-body"><span class="f-tag">연구</span><b>질문하는 학교 운영사례집</b><small>배움중심수업 · 나눔중심학교 · 20MB</small></div>
+            <div class="f-act"><a href="https://drive.google.com/file/d/18N-BH3YbsoeuX3isAVySYLWCMslUvlTK/view" target="_blank" rel="noopener">보기</a><a href="https://drive.google.com/uc?export=download&amp;id=18N-BH3YbsoeuX3isAVySYLWCMslUvlTK" target="_blank" rel="noopener">다운로드</a></div>
+          </li>
+          <li class="file card">
+            <span class="f-ic">PDF</span>
+            <div class="f-body"><span class="f-tag">사회</span><b>역사용어해설집</b><small>용어 풀이 · 5MB</small></div>
+            <div class="f-act"><a href="https://drive.google.com/file/d/12LT8JcZCq8XVNeK5g8NuOwp1KVHbEuS0/view" target="_blank" rel="noopener">보기</a><a href="https://drive.google.com/uc?export=download&amp;id=12LT8JcZCq8XVNeK5g8NuOwp1KVHbEuS0" target="_blank" rel="noopener">다운로드</a></div>
+          </li>
+        </ul>
+        <p class="hub-note">파일이 커서 다운로드 전에 ‘바이러스 검사를 할 수 없음’ 안내가 나오면 ‘무시하고 다운로드’를 누르세요.</p>
+      </div>
+
       <div class="grid3">
         <div class="card tool"><span class="tag blue">핵심</span><h3>Gemini Notebook</h3><p>내가 준 자료 안에서만 대답하는 AI</p></div>
         <div class="card tool"><span class="tag">생성</span><h3>Gemini</h3><p>음악, 영상, 이미지 등 다재다능한 생성형 AI</p></div>
@@ -87,7 +128,7 @@
 
     <!-- 2 -->
     <section class="sec" id="s2">
-      <div class="sec-head"><span class="no">2</span><h2>질문의 두 방향</h2></div>
+      <div class="sec-head"><span class="no">2</span><div class="sh-t"><span class="pg">교안 p.8–9</span><h2>질문의 두 방향</h2></div><button class="mission" type="button" data-m="2" aria-pressed="false"><i></i>미션 완료</button></div>
       <p class="lead">같은 자료라도 질문의 방향에 따라 답이 달라집니다. 선택지를 눌러 내 질문으로 바꿔 보세요.</p>
       <div class="grid2 builders2">
         <div class="builder card" data-builder="conv" data-title="수렴적 탐구 · 정답과 핵심 도출"></div>
@@ -97,7 +138,7 @@
 
     <!-- 3 -->
     <section class="sec" id="s3">
-      <div class="sec-head"><span class="no">3</span><h2>Gemini Notebook의 구조</h2></div>
+      <div class="sec-head"><span class="no">3</span><div class="sh-t"><span class="pg">교안 p.10–16</span><h2>Gemini Notebook의 구조</h2></div><button class="mission" type="button" data-m="3" aria-pressed="false"><i></i>미션 완료</button></div>
       <div class="gn-stage" data-fit="980">
         <div class="gn">
           <div class="gn-top">
@@ -137,11 +178,27 @@
         <li><span>4</span><b>스튜디오</b><small>오디오 오버뷰, 보고서 등 결과물 생성 (선택)</small></li>
         <li><span>5</span><b>공유</b><small>동료 또는 학생과 노트북 공유 (선택)</small></li>
       </ol>
+      <div class="search card" id="pdf-search">
+        <div class="sr-head"><span class="tag blue">소스 탐색 실습</span><h3>구글에서 PDF 자료만 찾기</h3><p>키워드 뒤에 <code>filetype:pdf</code>를 붙이면 PDF 파일만 검색됩니다. 찾은 PDF는 내려받아 소스로 올리세요.</p></div>
+        <form class="sr-form" id="sr-form" autocomplete="off">
+          <input type="text" id="sr-input" placeholder="키워드 입력 (예: 질문수업)" aria-label="검색 키워드" />
+          <button type="submit" class="btn-open">구글에서 검색 ↗</button>
+        </form>
+        <div class="sr-opts">
+          <span class="bd-label">추천 키워드</span>
+          <div class="chips" id="sr-chips">
+            <button type="button">질문수업</button><button type="button">탐구 질문 프로젝트</button><button type="button">배움중심수업 사례집</button><button type="button">2022 개정 교육과정 해설</button><button type="button">역사 용어 해설</button><button type="button">학생 질문 교육</button>
+          </div>
+          <button type="button" class="tg" id="sr-gov" aria-pressed="false"><i></i>공공기관 자료만 (site:go.kr)</button>
+        </div>
+        <div class="sr-preview"><span>검색어</span><code id="sr-query">질문수업 filetype:pdf</code><button type="button" class="copy" id="sr-copy">복사</button></div>
+      </div>
+
     </section>
 
     <!-- 4 -->
     <section class="sec" id="s4">
-      <div class="sec-head"><span class="no">4</span><h2>채팅 맞춤설정</h2></div>
+      <div class="sec-head"><span class="no">4</span><div class="sh-t"><span class="pg">교안 p.13</span><h2>채팅 맞춤설정</h2></div><button class="mission" type="button" data-m="4" aria-pressed="false"><i></i>미션 완료</button></div>
       <div class="howto">
         <div class="gn-input solo">
           <span class="tune on">⚟<em class="mk">✓</em></span><span class="ph">질문하거나 창작하세요</span><span class="cnt">소스 3개</span><span class="send">↑</span>
@@ -153,8 +210,26 @@
 
     <!-- 5 -->
     <section class="sec" id="s5">
-      <div class="sec-head"><span class="no">5</span><h2>스튜디오 출력하기</h2></div>
+      <div class="sec-head"><span class="no">5</span><div class="sh-t"><span class="pg">교안 p.17–23 · 26–29</span><h2>스튜디오 출력하기</h2></div><button class="mission" type="button" data-m="5" aria-pressed="false"><i></i>미션 완료</button></div>
       <p class="lead">같은 자료라도 기본 출력보다 <b>맞춤 프롬프트</b>를 넣은 출력이 훨씬 좋아집니다. 산출물을 고르고, 선택지를 눌러 맞춤설정 문장을 만드세요.</p>
+
+            <div class="compare">
+        <h3 class="sub">보고서는 두 가지 형식으로 <small>스튜디오 › 보고서</small></h3>
+        <div class="grid2">
+          <div class="card cmp cmp-new">
+            <div class="cmp-top"><b>대화형</b><span class="new">New!</span></div>
+            <p class="cmp-one">오디오·퀴즈 등 스튜디오 콘텐츠가 함께 들어간 인터랙티브 보고서</p>
+            <ul><li>화면에서 바로 듣고, 풀고, 살펴봅니다</li><li><b>학생과 공유</b>해 함께 보기에 좋습니다</li></ul>
+            <span class="cmp-use">이럴 때 · 학생 공유용 학습 자료</span>
+          </div>
+          <div class="card cmp">
+            <div class="cmp-top"><b>문서</b></div>
+            <p class="cmp-one">구조화된 텍스트로만 이루어진 문서</p>
+            <ul><li>한글·구글 문서로 옮겨 <b>편집</b>하기 좋습니다</li><li><b>인쇄</b>해 배부하기에 알맞습니다</li></ul>
+            <span class="cmp-use">이럴 때 · 편집·인쇄용 수업 자료</span>
+          </div>
+        </div>
+      </div>
 
       <div class="studio-wrap" data-tabs>
         <div class="studio-main card">
@@ -206,14 +281,22 @@
 
     <!-- 6 -->
     <section class="sec" id="s6">
-      <div class="sec-head"><span class="no">6</span><h2>요즘 프롬프트</h2></div>
-      <p class="lead">길고 정교한 공식을 외우는 시대는 지났습니다. 이제는 <b>목적을 말하고, 맡기고, 고릅니다.</b></p>
-      <ol class="flow4">
-        <li><span>1</span><b>목적만 분명히</b><small>누구에게, 무엇을 위해</small></li>
-        <li><span>2</span><b>프롬프트는 Gemini에게</b><small>잘 만드는 법을 물어본다</small></li>
-        <li><span>3</span><b>스킬로 저장</b><small>잘 된 방식은 다시 쓴다</small></li>
-        <li><span>4</span><b>보고 고친다</b><small>결과를 보고 고르고 다듬는다</small></li>
-      </ol>
+      <div class="sec-head"><span class="no">6</span><div class="sh-t"><span class="pg">교안 p.23–25</span><h2>프롬프트 만들기</h2></div><button class="mission" type="button" data-m="6" aria-pressed="false"><i></i>미션 완료</button></div>
+      <p class="lead">다섯 요소를 직접 채워 한 번에 조립하고, 막히면 Gemini에게 묻고, 잘 된 방식은 스킬로 저장합니다.</p>
+      <div class="pctfe card" id="pctfe">
+        <div class="bd-head"><span class="bd-title">P-C-T-F-E 프롬프트 조립기</span><div class="pc-btns"><button type="button" class="bd-reset" id="pctfe-sample">예시 채우기</button><button type="button" class="bd-reset" id="pctfe-clear">비우기</button></div></div>
+        <div class="pctfe-grid">
+          <label class="pf"><span><b>P</b>Persona · 역할</span><textarea data-k="P" rows="2" placeholder="예) 초등학교 5학년 담임 교사를 돕는 수업 설계 전문가"></textarea></label>
+          <label class="pf"><span><b>C</b>Context · 맥락</span><textarea data-k="C" rows="2" placeholder="예) 사회 5-2 2단원, 학생들은 역사 용어를 어려워함"></textarea></label>
+          <label class="pf"><span><b>T</b>Task · 작업</span><textarea data-k="T" rows="2" placeholder="예) 단원 도입용 질문 5개를 만들어줘"></textarea></label>
+          <label class="pf"><span><b>F</b>Format · 형식</span><textarea data-k="F" rows="2" placeholder="예) 표로, 질문·의도·예상 답 3열"></textarea></label>
+          <label class="pf pf-wide"><span><b>E</b>Examples · 예시</span><textarea data-k="E" rows="2" placeholder="예) ‘측우기는 왜 만들었을까?’처럼 이유를 묻는 질문"></textarea></label>
+        </div>
+        <div class="bd-out">
+          <div class="bd-out-top"><span>조립된 프롬프트</span><button class="copy" type="button" id="pctfe-copy">복사</button></div>
+          <p class="bd-text" id="pctfe-out">위 칸을 채우면 여기에서 한 번에 조립됩니다.</p>
+        </div>
+      </div>
       <div class="grid2 builders2">
         <div class="builder card" data-builder="ask" data-title="Gemini에게 묻기"></div>
         <div class="builder card" data-builder="skill" data-title="Gemini에서 스킬 만들기"></div>
@@ -222,7 +305,7 @@
 
     <!-- 7 -->
     <section class="sec" id="s7">
-      <div class="sec-head"><span class="no">7</span><h2>내 수업 맞춤형 챗봇 만들기</h2></div>
+      <div class="sec-head"><span class="no">7</span><div class="sh-t"><span class="pg">교안 p.30–31</span><h2>내 수업 맞춤형 챗봇 만들기</h2></div><button class="mission" type="button" data-m="7" aria-pressed="false"><i></i>미션 완료</button></div>
       <div class="share-wrap">
         <div class="share-mock" aria-label="Gemini Notebook 공유 창">
           <div class="sh-head"><span>⟨⟩ “내 수업” 공유</span><i>✕</i></div>
@@ -244,7 +327,7 @@
 
     <!-- 8 -->
     <section class="sec" id="s8">
-      <div class="sec-head"><span class="no">8</span><h2>정리</h2></div>
+      <div class="sec-head"><span class="no">8</span><div class="sh-t"><span class="pg">교안 p.32</span><h2>정리</h2></div><button class="mission" type="button" data-m="8" aria-pressed="false"><i></i>미션 완료</button></div>
       <ol class="recap card">
         <li><b>소스부터</b><span>자료를 먼저 올리면 노트북 이름까지 자동으로 정해집니다.</span></li>
         <li><b>맞춤설정</b><span>채팅 맞춤설정으로 학년과 답변 방식을 한 번에 정해 둡니다.</span></li>
@@ -252,6 +335,11 @@
         <li><b>스튜디오</b><span>버튼을 바로 누르기보다 맞춤설정에 내 수업에 맞는 문장을 넣습니다.</span></li>
         <li><b>챗봇</b><span>채팅 뷰 링크로 내 수업 자료 기반 챗봇을 학생과 나눕니다.</span></li>
       </ol>
+      <div class="memo card">
+        <div class="bd-head"><span class="bd-title">교실 적용 메모장</span><span class="memo-state" id="memo-state">이 브라우저에 자동 저장됩니다</span></div>
+        <textarea id="memo" rows="7" placeholder="연수 후 우리 반에서 해 보고 싶은 것을 적어 보세요.&#10;예) 다음 주 사회 2단원 도입에 학습 가이드 활용, 질문 수업 챗봇 링크 공유"></textarea>
+        <div class="memo-act"><button type="button" class="bd-reset" id="memo-clear">지우기</button><button type="button" class="copy" id="memo-copy">복사</button></div>
+      </div>
       <p class="note">이 페이지의 프롬프트는 강의 예시일 뿐입니다. 선택지를 바꿔 우리 반에 맞는 문장으로 만들어 쓰세요.</p>
     </section>
 
@@ -292,5 +380,6 @@
 
   <script src="assets/main.js"></script>
   <script src="assets/builder.js"></script>
+  <script src="assets/tools.js"></script>
 </body>
 </html>

@@ -19,9 +19,19 @@ DX Roadshow 강의와 함께 보는 한 페이지 보조교재입니다.
 - 처음 선택값은 강의 예시와 같습니다. ‘강의 예시로 되돌리기’로 언제든 돌아갈 수 있습니다.
 - 선택지와 문장은 `assets/builder.js`에서 고칠 수 있습니다.
 
+## 실습 도구
+- 섹션마다 **[교안 p.]** 배지가 있어 강의교안과 바로 맞춰 볼 수 있습니다.
+- 상단 **실습 0/8**: 섹션별 ‘미션 완료’를 누르면 올라갑니다. 누르면 다음 미션으로 이동합니다.
+- 1번: 실습용 PDF 공유 폴더와 6종 파일 보기·다운로드
+- 3번: 키워드 → `키워드 filetype:pdf` 구글 검색 (새 탭)
+- 5번: 보고서 ‘대화형’과 ‘문서’ 비교
+- 6번: P-C-T-F-E 프롬프트 조립기
+- 8번: 교실 적용 메모장 (자동 저장 · 복사)
+- 진도·조립기·메모는 각자의 브라우저에만 저장됩니다.
+
 ## 기타
 - 상단 **가+** 버튼: 프로젝터용으로 글자를 크게 합니다.
 - `tip.html`은 이 페이지로, `app.html`은 프롬프트 웹앱으로 자동 이동합니다.
 
 ## GitHub Pages에 올릴 파일
-`index.html`, `tip.html`, `app.html`, `.nojekyll`, `assets/`(style.css · main.js · builder.js · app-preview.jpg), `app/` 폴더
+`index.html`, `tip.html`, `app.html`, `.nojekyll`, `assets/`(style.css · main.js · builder.js · tools.js · app-preview.jpg), `app/` 폴더
