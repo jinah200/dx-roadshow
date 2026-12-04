@@ -19,7 +19,7 @@
     btns.forEach((b) => {
       const on = done.includes(b.dataset.m);
       b.setAttribute('aria-pressed', String(on));
-      b.lastChild.textContent = on ? '완료' : '미션 완료';
+      b.querySelector('span').textContent = on ? '미션 완료됨' : '미션 완료';
     });
     document.querySelectorAll('.nav-links a').forEach((a) => {
       const n = a.getAttribute('href').replace('#s', '');
