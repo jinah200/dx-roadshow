@@ -65,34 +65,38 @@
     refresh();
   }
 
-  /* ---------- 3. P-C-T-F-E assembler ---------- */
+  /* ---------- 3. High-quality prompt assembler (P · T · Format · Context · Examples) ---------- */
   const pc = document.getElementById('pctfe');
   if (pc) {
     const fields = [...pc.querySelectorAll('textarea[data-k]')];
+    const byK = (k) => fields.find((t) => t.dataset.k === k);
     const out = document.getElementById('pctfe-out');
-    const LABEL = { P: '역할(Persona)', C: '맥락(Context)', T: '작업(Task)', F: '형식(Format)', E: '예시(Examples)' };
+    const ORDER = ['P', 'C', 'T', 'F', 'E'];
+    const LABEL = { P: '역할', C: '맥락', T: '작업', F: '형식·어조', E: '예시' };
     const SAMPLE = {
-      P: '당신은 초등학교 5학년 담임 교사를 돕는 수업 설계 전문가입니다.',
-      C: '사회 5-2 2단원을 배우고 있고, 학생들은 역사 용어를 어려워합니다. 업로드한 교과서와 역사용어해설집을 근거로 하세요.',
-      T: '단원 도입에 쓸 탐구 질문 5개를 만들어 주세요.',
-      F: '표로 정리하고, 열은 ‘질문 · 질문 의도 · 예상 학생 답’으로 해 주세요.',
-      E: '‘측우기는 왜 만들었을까?’처럼 이유를 묻는 질문을 포함해 주세요.'
+      P: '당신은 20년 경력의 베테랑 상담 교사입니다. 학생 개개인의 장점을 따뜻한 시선으로 바라보는 능력이 탁월합니다.',
+      T: "이번 학기 '기후 위기와 대응' 수업을 위한 수행평가 채점 루브릭(평가 기준표)을 작성해 주세요. 작업은 다음 단계로 진행해 주세요.\n1. \n2. \n3. ",
+      F: "위의 수업 계획안을 표(Table) 형식으로 정리해 주세요. 열(Column)은 '활동 단계', '교수 활동', '학생 활동', '준비물 및 유의사항'으로 구성하고, 말투는 선생님들께 전달할 공문서처럼 격식 있고 명료한 어조로 작성해 주세요.",
+      C: '<초5 과학>의 <물질의 상태 변화> 단원이야. 실험기구가 부족해서 <종이컵, 드라이기 등>만 활용한 5분 내외의 간이 실험을 제안해주고 전체 의견을 에듀테크 도구로 공유할 수 있도록 설계해줘.',
+      E: "학생의 성장을 돕는 '샌드위치 피드백(칭찬-개선점-격려)'을 작성할 거야. 아래 예시의 어조와 구조를 참고해서 다른 학생들의 피드백을 작성해 줘.\n예) 논리적인 근거 제시가 매우 탁월합니다. 다만, 반대 의견에 대한 재반박 과정이 보완된다면 설득력이 더 높아질 것 같아요. 다음 토론에서의 활약이 기대됩니다!"
     };
-    const saved = store.get('dx_pctfe', {});
+    const saved = store.get('dx_pctfe2', {});
     fields.forEach((t) => { t.value = saved[t.dataset.k] || ''; });
-    const build = () => {
-      const parts = fields.filter((t) => t.value.trim()).map((t) => `[${LABEL[t.dataset.k]}]\n${t.value.trim()}`);
-      return parts.join('\n\n');
-    };
+    const build = () => ORDER.map((k) => byK(k)).filter((t) => t && t.value.trim())
+      .map((t) => `[${LABEL[t.dataset.k]}]\n${t.value.trim()}`).join('\n\n');
     const refresh = () => {
       const txt = build();
       out.textContent = txt || '위 칸을 채우면 여기에서 한 번에 조립됩니다.';
       out.classList.toggle('empty', !txt);
-      const v = {}; fields.forEach((t) => { v[t.dataset.k] = t.value; }); store.set('dx_pctfe', v);
+      const v = {}; fields.forEach((t) => { v[t.dataset.k] = t.value; }); store.set('dx_pctfe2', v);
     };
     pc.addEventListener('input', refresh);
-    document.getElementById('pctfe-sample').addEventListener('click', () => { fields.forEach((t) => { t.value = SAMPLE[t.dataset.k]; }); refresh(); });
-    document.getElementById('pctfe-clear').addEventListener('click', () => { fields.forEach((t) => { t.value = ''; }); refresh(); });
+    pc.querySelectorAll('.pf-ex').forEach((b) => b.addEventListener('click', () => {
+      const t = byK(b.dataset.k); if (!t) return;
+      t.value = SAMPLE[b.dataset.k]; refresh(); t.focus();
+    }));
+    const clr = document.getElementById('pctfe-clear');
+    if (clr) clr.addEventListener('click', () => { fields.forEach((t) => { t.value = ''; }); refresh(); });
     document.getElementById('pctfe-copy').addEventListener('click', (e) => {
       const txt = build();
       if (!txt) { window.dxToast && window.dxToast('먼저 한 칸 이상 채워 주세요.'); return; }
@@ -100,6 +104,12 @@
     });
     refresh();
   }
+
+  /* ---------- Copy buttons for fixed text (data-copy) ---------- */
+  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => {
+    const el = document.getElementById(b.dataset.copy);
+    if (el) copy(el.innerText, b);
+  }));
 
   /* ---------- 4. Classroom memo pad ---------- */
   const memo = document.getElementById('memo');

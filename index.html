@@ -9,7 +9,7 @@
   <meta property="og:description" content="강의와 함께 보는 보조교재. 선택지를 눌러 내 수업에 맞는 프롬프트를 만드세요." />
   <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b1220'/><path d='M9 10.5c2.4-1 4.8-1 7 .6 2.2-1.6 4.6-1.6 7-.6v11c-2.4-1-4.8-1-7 .6-2.2-1.6-4.6-1.6-7-.6z' fill='none' stroke='white' stroke-width='1.8' stroke-linejoin='round'/></svg>" />
-  <link rel="stylesheet" href="assets/style.css?v=20261205b" />
+  <link rel="stylesheet" href="assets/style.css?v=20261205d" />
 </head>
 <body>
   <div class="g-line" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -224,6 +224,7 @@
             <p class="cmp-one">오디오·퀴즈 등 스튜디오 콘텐츠가 함께 들어간 인터랙티브 보고서</p>
             <ul><li>화면에서 바로 듣고, 풀고, 살펴봅니다</li><li><b>학생과 공유</b>해 함께 보기에 좋습니다</li></ul>
             <span class="cmp-use">이럴 때 · 학생 공유용 학습 자료</span>
+            <a class="cmp-ex" href="https://notebooklm.link.google/BxyNMNB4uitS" target="_blank" rel="noopener">대화형 보고서 예시 열어 보기 ↗</a>
           </div>
           <div class="card cmp">
             <div class="cmp-top"><b>문서</b></div>
@@ -285,21 +286,57 @@
     <!-- 6 -->
     <section class="sec" id="s6">
       <div class="sec-head"><span class="no">6</span><div class="sh-t"><h2><span class="emo" aria-hidden="true">✍️</span>프롬프트 만들기</h2></div><button class="mission" type="button" data-m="6" aria-pressed="false"><i></i><span>미션 완료</span></button></div>
-      <p class="lead">다섯 요소를 직접 채워 한 번에 조립하고, 막히면 Gemini에게 묻고, 잘 된 방식은 스킬로 저장합니다.</p>
+      <p class="lead">구글 교육(Google for Education)에서 제안하는 다섯 요소입니다. 다만 요즘은 다섯 칸을 다 채우기보다 <b>역할과 목적만 분명히</b> 하고, 나머지는 Gemini와 대화하며 다듬습니다.</p>
+
+      <ol class="pflow">
+        <li class="past"><span>예전</span><b>공식대로 길게</b><small>다섯 요소를 모두 갖춘 긴 프롬프트</small></li>
+        <li><span>1</span><b>핵심만 짧게</b><small>역할(P)과 목적(맥)을 분명히</small></li>
+        <li><span>2</span><b>Gemini에게 맡기기</b><small>“어떻게 물으면 좋을까요?”</small></li>
+        <li><span>3</span><b>스킬로 저장</b><small>잘 된 방식은 다시 쓰기</small></li>
+        <li class="now"><span>4</span><b>보고 다듬기</b><small>결과를 보고 대화로 고치기</small></li>
+      </ol>
+
       <div class="pctfe card" id="pctfe">
-        <div class="bd-head"><span class="bd-title">P-C-T-F-E 프롬프트 조립기</span><div class="pc-btns"><button type="button" class="bd-reset" id="pctfe-sample">예시 채우기</button><button type="button" class="bd-reset" id="pctfe-clear">비우기</button></div></div>
+        <div class="bd-head"><span class="bd-title">고품질 프롬프트 조립기 <small>P · T · 형 · 맥 · 예</small></span><div class="pc-btns"><button type="button" class="bd-reset" id="pctfe-clear">비우기</button></div></div>
+        <p class="pf-guide"><b class="key">핵심</b> 두 칸만 채워도 충분합니다. <b class="opt">선택</b> 칸은 필요할 때만 더하세요. 각 칸의 ‘교안 예시’를 누르면 예시 문장이 들어갑니다.</p>
         <div class="pctfe-grid">
-          <label class="pf"><span><b>P</b>Persona · 역할</span><textarea data-k="P" rows="2" placeholder="예) 초등학교 5학년 담임 교사를 돕는 수업 설계 전문가"></textarea></label>
-          <label class="pf"><span><b>C</b>Context · 맥락</span><textarea data-k="C" rows="2" placeholder="예) 사회 5-2 2단원, 학생들은 역사 용어를 어려워함"></textarea></label>
-          <label class="pf"><span><b>T</b>Task · 작업</span><textarea data-k="T" rows="2" placeholder="예) 단원 도입용 질문 5개를 만들어줘"></textarea></label>
-          <label class="pf"><span><b>F</b>Format · 형식</span><textarea data-k="F" rows="2" placeholder="예) 표로, 질문·의도·예상 답 3열"></textarea></label>
-          <label class="pf pf-wide"><span><b>E</b>Examples · 예시</span><textarea data-k="E" rows="2" placeholder="예) ‘측우기는 왜 만들었을까?’처럼 이유를 묻는 질문"></textarea></label>
+          <div class="pf key">
+            <div class="pf-top"><span><b>P</b>페르소나 / 역할 <em>Persona · Role</em></span><i class="badge key">핵심</i></div>
+            <p class="pf-q">무엇을 중요하게 볼 것인가? 챗봇이 내 작업에 맞게 행동하도록 역할을 정합니다.</p>
+            <textarea data-k="P" rows="3" placeholder="예) 당신은 20년 경력의 베테랑 상담 교사입니다."></textarea>
+            <button type="button" class="pf-ex" data-k="P">교안 예시</button>
+          </div>
+          <div class="pf">
+            <div class="pf-top"><span><b>T</b>작업 / 단계 <em>Task · Steps</em></span><i class="badge">선택</i></div>
+            <p class="pf-q">작업은 명확하고 직접적인 말로, 큰 작업은 작은 단위로 나눠 번호를 답니다.</p>
+            <textarea data-k="T" rows="3" placeholder="예) 수행평가 채점 루브릭을 작성해 주세요. 다음 단계로 진행해 주세요."></textarea>
+            <button type="button" class="pf-ex" data-k="T">교안 예시</button>
+          </div>
+          <div class="pf">
+            <div class="pf-top"><span><b>형</b>형식 / 어조 <em>Format · Tone</em></span><i class="badge">선택</i></div>
+            <p class="pf-q">표, 글머리 기호 같은 형식과 친절한·진지한 말투를 정합니다.</p>
+            <textarea data-k="F" rows="3" placeholder="예) 표 형식으로 정리하고, 격식 있고 명료한 어조로 써 주세요."></textarea>
+            <button type="button" class="pf-ex" data-k="F">교안 예시</button>
+          </div>
+          <div class="pf key">
+            <div class="pf-top"><span><b>맥</b>맥락 / 제약상황 <em>Context · Constraints</em></span><i class="badge key">핵심</i></div>
+            <p class="pf-q">목적을 제시합니다. 학년·단원, 쓸 수 있는 도구와 시간 같은 조건을 알려 줍니다.</p>
+            <textarea data-k="C" rows="3" placeholder="예) 초5 과학 ‘물질의 상태 변화’ 단원이야. 종이컵, 드라이기만 쓸 수 있어."></textarea>
+            <button type="button" class="pf-ex" data-k="C">교안 예시</button>
+          </div>
+          <div class="pf pf-wide">
+            <div class="pf-top"><span><b>예</b>예시 <em>Examples</em></span><i class="badge">선택</i></div>
+            <p class="pf-q">참고할 수 있는 예시 문장, PDF 등 문서, 그림, 이미지 등을 보여 줍니다.</p>
+            <textarea data-k="E" rows="3" placeholder="예) 아래 예시의 어조와 구조를 참고해서 피드백을 작성해 줘."></textarea>
+            <button type="button" class="pf-ex" data-k="E">교안 예시</button>
+          </div>
         </div>
         <div class="bd-out">
           <div class="bd-out-top"><span>조립된 프롬프트</span><button class="copy" type="button" id="pctfe-copy">복사</button></div>
           <p class="bd-text" id="pctfe-out">위 칸을 채우면 여기에서 한 번에 조립됩니다.</p>
         </div>
       </div>
+      <p class="pf-tail">막히면 아래 ‘Gemini에게 묻기’로 프롬프트를 맡기고, 잘 된 방식은 ‘스킬 만들기’로 저장하세요.</p>
       <div class="grid2 builders2">
         <div class="builder card" data-builder="ask" data-title="Gemini에게 묻기"></div>
         <div class="builder card" data-builder="skill" data-title="Gemini에서 스킬 만들기"></div>
@@ -325,6 +362,38 @@
           <li><span>2</span><b>노트북 액세스 ‘공개’</b><small>Gemini Notebook과 웹에서 누구나 찾을 수 있게 됩니다</small></li>
           <li class="key"><span>3</span><b>‘채팅 뷰 링크 복사’</b><small>링크 복사 옆 ▾ 에서 고릅니다. 학생은 이 링크로 채팅만 사용합니다</small></li>
         </ol>
+      </div>
+    
+      <div class="summary-set">
+        <h3 class="sub">챗봇 첫 화면 다듬기 <small>노트북 맞춤설정 › 맞춤 노트북 요약 설정</small></h3>
+        <p class="note top">학생이 링크로 들어왔을 때 처음 보는 노트북 요약을 원하는 모습으로 바꿀 수 있습니다. 아래 문구를 골라 붙여 넣어 보세요.</p>
+        <div class="sm-list">
+          <article class="sm-item card">
+            <span class="sm-tag">가독성 · 키워드</span>
+            <p id="sum1">강의에 맞게 가독성 있고 중요한 키워드 중심으로 정리해 주세요.</p>
+            <button type="button" class="copy" data-copy="sum1">복사</button>
+          </article>
+          <article class="sm-item card">
+            <span class="sm-tag">학생 눈높이</span>
+            <p id="sum2">초등학교 5학년 학생이 읽기 쉬운 말로, 핵심 내용 3가지와 함께 생각해 볼 질문 1개로 요약해 주세요.</p>
+            <button type="button" class="copy" data-copy="sum2">복사</button>
+          </article>
+          <article class="sm-item card">
+            <span class="sm-tag">수업 준비</span>
+            <p id="sum3">수업에 바로 쓸 수 있도록 핵심 개념, 관련 성취기준, 추천 활동 순서로 짧게 정리해 주세요.</p>
+            <button type="button" class="copy" data-copy="sum3">복사</button>
+          </article>
+          <article class="sm-item card">
+            <span class="sm-tag">학부모 안내</span>
+            <p id="sum4">학부모님께 안내하듯 친절하고 짧게, 꼭 알아야 할 내용만 글머리 기호로 요약해 주세요.</p>
+            <button type="button" class="copy" data-copy="sum4">복사</button>
+          </article>
+          <article class="sm-item card">
+            <span class="sm-tag">질문 안내</span>
+            <p id="sum5">이 노트북에 물어볼 수 있는 질문 예시 3가지를 함께 보여 주고, 어떤 자료를 근거로 답하는지 한 줄로 안내해 주세요.</p>
+            <button type="button" class="copy" data-copy="sum5">복사</button>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -397,9 +466,9 @@
     </div>
   </footer>
 
-  <script src="assets/main.js?v=20261205b"></script>
-  <script src="assets/builder.js?v=20261205b"></script>
-  <script src="assets/tools.js?v=20261205b"></script>
-  <script src="assets/quiz.js?v=20261205b"></script>
+  <script src="assets/main.js?v=20261205d"></script>
+  <script src="assets/builder.js?v=20261205d"></script>
+  <script src="assets/tools.js?v=20261205d"></script>
+  <script src="assets/quiz.js?v=20261205d"></script>
 </body>
 </html>
