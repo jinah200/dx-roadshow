@@ -12,12 +12,19 @@ DX Roadshow 강의와 함께 보는 한 페이지 보조교재입니다.
 6. 요즘 프롬프트 — Gemini에게 묻기 / 스킬 만들기 제작기
 7. 내 수업 챗봇 — 공유 창 화면 + 3단계
 8. 정리
-부록 — 프롬프트 웹앱(Notebook Studio Lab)과 사용법 (`app/`)
+부록 — 프롬프트 웹앱(https://notebook-studio-lab.ai.studio/)과 사용법
 
 ## 프롬프트 제작기
 - 선택지를 누르면 문장이 바로 완성되고, 복사 버튼으로 가져갑니다.
 - 처음 선택값은 강의 예시와 같습니다. ‘강의 예시로 되돌리기’로 언제든 돌아갈 수 있습니다.
 - 선택지와 문장은 `assets/builder.js`에서 고칠 수 있습니다.
+
+## 시작 퀴즈 (실시간)
+- 맨 위 ‘시작 퀴즈’: 활용 수준 1문항 + 개념 퀴즈 1문항.
+- 응답은 연결된 구글 시트(`responses` 시트, session = `dx-quiz-1205`)에 쌓이고, 모든 화면이 4초마다 결과를 새로 불러옵니다.
+- ‘결과 크게 보기’를 누르면 전체 화면 결과와 참여용 QR 코드가 나옵니다.
+- 다른 연수에서 새로 집계하려면 주소 뒤에 `?s=새이름`을 붙여 공유하세요. (예: `index.html?s=dx-quiz-1212`)
+- 서버 주소는 `assets/quiz.js` 맨 위 `ENDPOINT`에 있습니다.
 
 ## 실습 도구
 - 상단 **실습 0/8**: 섹션별 ‘미션 완료’를 누르면 올라갑니다. 누르면 다음 미션으로 이동합니다.
@@ -30,9 +37,9 @@ DX Roadshow 강의와 함께 보는 한 페이지 보조교재입니다.
 
 ## 기타
 - 상단 **가+** 버튼: 프로젝터용으로 글자를 크게 합니다.
-- `tip.html`은 이 페이지로, `app.html`은 프롬프트 웹앱으로 자동 이동합니다.
+- `tip.html`은 이 페이지로, `app.html`은 notebook-studio-lab.ai.studio로 자동 이동합니다.
 
 ## GitHub Pages에 올릴 파일
-`index.html`, `tip.html`, `app.html`, `.nojekyll`, `assets/`(style.css · main.js · builder.js · tools.js · app-preview.jpg), `app/` 폴더
+`index.html`, `tip.html`, `app.html`, `.nojekyll`, `assets/`(style.css · main.js · builder.js · tools.js · quiz.js · app-preview.jpg)
 
 > CSS·JS 주소 뒤의 `?v=날짜`는 브라우저가 예전 파일을 쓰지 않게 하는 표시입니다. 파일을 고친 뒤에는 이 값을 바꿔 주세요.

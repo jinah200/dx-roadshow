@@ -62,6 +62,26 @@
     }
   };
 
+  /* Small confetti burst */
+  window.dxConfetti = function (anchor) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const r = anchor ? anchor.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 };
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const colors = ['#4285f4', '#ea4335', '#fbbc04', '#34a853', '#8ab4f8'];
+    for (let i = 0; i < 36; i++) {
+      const p = document.createElement('i');
+      p.className = 'cf';
+      p.style.left = cx + 'px'; p.style.top = cy + 'px';
+      p.style.background = colors[i % colors.length];
+      const a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 120;
+      p.style.setProperty('--x', Math.cos(a) * d + 'px');
+      p.style.setProperty('--y', Math.sin(a) * d - 40 + 'px');
+      p.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 1100);
+    }
+  };
+
   /* Tabs */
   document.querySelectorAll('[data-tabs]').forEach((box) => {
     const tabs = [...box.querySelectorAll('[role=tab]')];

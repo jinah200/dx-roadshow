@@ -9,7 +9,7 @@
   <meta property="og:description" content="강의와 함께 보는 보조교재. 선택지를 눌러 내 수업에 맞는 프롬프트를 만드세요." />
   <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b1220'/><path d='M9 10.5c2.4-1 4.8-1 7 .6 2.2-1.6 4.6-1.6 7-.6v11c-2.4-1-4.8-1-7 .6-2.2-1.6-4.6-1.6-7-.6z' fill='none' stroke='white' stroke-width='1.8' stroke-linejoin='round'/></svg>" />
-  <link rel="stylesheet" href="assets/style.css?v=20261204c" />
+  <link rel="stylesheet" href="assets/style.css?v=20261205a" />
 </head>
 <body>
   <div class="g-line" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -21,6 +21,7 @@
         <span class="brand-text"><b>DX Roadshow</b><small>Google for Education</small></span>
       </a>
       <ul class="nav-links" id="nav-links">
+        <li><a href="#quiz"><i>Q</i>퀴즈</a></li>
         <li><a href="#s1"><i>1</i>Gemini</a></li>
         <li><a href="#s2"><i>2</i>질문</a></li>
         <li><a href="#s3"><i>3</i>구조</a></li>
@@ -45,10 +46,11 @@
       <div>
         <p class="eyebrow"><span class="dots"><i></i><i></i><i></i><i></i></span>Google for Education · DX Roadshow</p>
         <h1>생성형 AI 실전 적용<br /><span>Gemini &amp; Gemini Notebook 딥다이브</span></h1>
-        <p class="cover-lead">강의와 함께 보는 보조교재입니다.<br />모든 프롬프트는 <b>선택지를 눌러 내 수업에 맞게</b> 바꾼 뒤 복사할 수 있습니다.</p>
+        <p class="cover-lead">강의와 함께 보는 보조교재입니다.<br /><b>시작 퀴즈</b>로 몸을 풀고, 모든 프롬프트는 <b>선택지를 눌러 내 수업에 맞게</b> 바꾼 뒤 복사하세요.</p>
         <p class="cover-meta">2026. 12. 5. (토) · 벡스코</p>
       </div>
       <ol class="toc card" aria-label="목차">
+        <li><a href="#quiz"><span>Q</span>시작 퀴즈</a></li>
         <li><a href="#s1"><span>1</span>도와주세요 Gemini</a></li>
         <li><a href="#s2"><span>2</span>질문의 두 방향</a></li>
         <li><a href="#s3"><span>3</span>노트북 구조</a></li>
@@ -63,6 +65,37 @@
   </header>
 
   <main class="container">
+
+    <!-- 시작 퀴즈 -->
+    <section class="sec quiz-sec" id="quiz">
+      <div class="sec-head"><span class="no q">Q</span><div class="sh-t"><h2>시작 퀴즈</h2></div><button class="btn-line" type="button" data-qz-present>⛶ 결과 크게 보기</button></div>
+      <p class="lead">두 문항, 30초면 끝납니다. 응답은 바로 집계되어 연수실 모두가 함께 봅니다.</p>
+      <div class="qz-grid">
+        <div class="card qz-card" id="quiz-app">
+          <div class="qz-form">
+            <div class="qz-meta"><span class="qz-step">Q1 / 2</span><span>익명</span></div>
+            <div class="qz-progress"><i></i></div>
+            <h3 class="qz-title"></h3>
+            <div class="qz-options"></div>
+            <div class="qz-feedback" hidden></div>
+            <div class="qz-actions"><button type="button" class="qz-next" hidden>다음</button></div>
+          </div>
+          <div class="qz-done" hidden>
+            <div class="qz-type"></div>
+            <div class="qz-score"></div>
+            <div class="qz-actions"><button type="button" class="btn-line qz-retry">다시 응답하기</button><a class="qz-go" href="#s1">강의 시작 ↓</a></div>
+          </div>
+        </div>
+        <div class="card qz-live" aria-live="polite">
+          <div class="qz-live-head"><h3>실시간 응답</h3><span class="live-pill" data-qz-status>연결 중…</span></div>
+          <div class="qz-stats">
+            <div><b class="count" data-qz-total>0</b><span>명 참여</span></div>
+            <div><b data-qz-rate>–</b><span>개념 퀴즈 정답률</span></div>
+          </div>
+          <div data-qz-results></div>
+        </div>
+      </div>
+    </section>
 
     <!-- 1 -->
     <section class="sec" id="s1">
@@ -321,7 +354,8 @@
           <span class="tag blue">Notebook Studio Lab</span>
           <h3>성취기준과 질문 유형만 고르면<br />스튜디오 맞춤설정 문장이 완성됩니다</h3>
           <p>2022 개정 교육과정 성취기준과 질문·탐구 전략을 반영해, Gemini Notebook 스튜디오 9종에 바로 붙여 넣을 프롬프트를 만들어 주는 웹앱입니다.</p>
-          <a class="btn-open" href="app/index.html" target="_blank" rel="noopener">웹앱 열기 ↗</a>
+          <a class="btn-open" href="https://notebook-studio-lab.ai.studio/" target="_blank" rel="noopener">웹앱 열기 ↗</a>
+          <span class="app-url">notebook-studio-lab.ai.studio</span>
         </div>
         <img class="app-shot" src="assets/app-preview.jpg" alt="프롬프트 웹앱 첫 화면" loading="lazy" />
       </div>
@@ -341,6 +375,22 @@
     </section>
   </main>
 
+  <div class="present" id="qz-present" hidden role="dialog" aria-label="퀴즈 결과 크게 보기">
+    <div class="pv-top">
+      <h2>Gemini Notebook, 우리 연수실은?</h2>
+      <div class="pv-right">
+        <span class="live-pill" data-qz-status>연결 중…</span>
+        <div class="pv-count"><b class="count" data-qz-total>0</b><span>명</span></div>
+        <div class="pv-count"><b data-qz-rate>–</b><span>정답률</span></div>
+        <button class="btn-line pv-close" type="button">닫기 (Esc)</button>
+      </div>
+    </div>
+    <div class="pv-main">
+      <div class="pv-res" data-qz-results="big"></div>
+      <aside class="pv-qr"><img alt="퀴즈 참여 QR 코드" /><p>휴대폰으로 참여하기</p><div class="pv-url"></div></aside>
+    </div>
+  </div>
+
   <footer class="footer">
     <div class="container footer-inner">
       <span><b>DX Roadshow</b> · Google for Education</span>
@@ -348,8 +398,9 @@
     </div>
   </footer>
 
-  <script src="assets/main.js?v=20261204c"></script>
-  <script src="assets/builder.js?v=20261204c"></script>
-  <script src="assets/tools.js?v=20261204c"></script>
+  <script src="assets/main.js?v=20261205a"></script>
+  <script src="assets/builder.js?v=20261205a"></script>
+  <script src="assets/tools.js?v=20261205a"></script>
+  <script src="assets/quiz.js?v=20261205a"></script>
 </body>
 </html>

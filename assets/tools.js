@@ -34,7 +34,7 @@
     done = done.includes(m) ? done.filter((x) => x !== m) : [...done, m];
     store.set('dx_missions', done);
     renderMissions();
-    if (done.length === TOTAL && window.dxToast) window.dxToast('8단계 미션을 모두 마쳤습니다. 수고하셨습니다!');
+    if (done.length === TOTAL) { window.dxToast && window.dxToast('8단계 미션을 모두 마쳤습니다. 수고하셨습니다!'); window.dxConfetti && window.dxConfetti(chip); }
   }));
   if (chip) chip.addEventListener('click', () => {
     const next = ['1', '2', '3', '4', '5', '6', '7', '8'].find((n) => !done.includes(n));
