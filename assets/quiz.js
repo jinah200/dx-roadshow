@@ -1,5 +1,5 @@
 /* =========================================================
-   Opening quiz — Gemini Notebook usage + concept check
+   Opening quiz — Gemini Notebook usage (1 question)
    Responses are saved to the Google Sheet (Apps Script) and everyone sees them live.
    ========================================================= */
 (function () {
@@ -21,17 +21,6 @@
         { v: 'l4', label: '수업·업무에 자주 써요' },
         { v: 'l5', label: '동료에게 알려줄 수 있어요' }
       ]
-    },
-    {
-      id: 'q2', short: '개념 퀴즈', answer: 'u2',
-      title: 'Gemini Notebook은 무엇을 근거로 답할까요?',
-      options: [
-        { v: 'u1', label: '인터넷 전체 검색 결과' },
-        { v: 'u2', label: '내가 올린 소스(자료)' },
-        { v: 'u3', label: '최신 뉴스 기사' },
-        { v: 'u4', label: '다른 선생님들의 노트북' }
-      ],
-      explain: '사용자가 올린 소스만을 근거로 답하기 때문에 할루시네이션(환각 현상)을 줄일 수 있습니다.'
     }
   ];
   const TYPES = {
@@ -58,7 +47,7 @@
 
   const $ = (s) => root.querySelector(s);
   const form = $('.qz-form'), done = $('.qz-done');
-  const stepEl = $('.qz-step'), bar = $('.qz-progress i'), title = $('.qz-title'), opts = $('.qz-options'), fb = $('.qz-feedback');
+  const stepEl = $('.qz-step'), title = $('.qz-title'), opts = $('.qz-options');
   const nextBtn = $('.qz-next');
   const resultsEls = document.querySelectorAll('[data-qz-results]');
   const totalEls = document.querySelectorAll('[data-qz-total]');
@@ -69,67 +58,49 @@
   /* ---------- Questions ---------- */
   function renderQ() {
     const q = Q[step];
-    stepEl.textContent = `Q${step + 1} / ${Q.length} · ${q.short}`;
-    bar.style.width = ((step + 1) / Q.length) * 100 + '%';
+    stepEl.textContent = '한 문항 · 익명';
     title.textContent = q.title;
-    fb.hidden = true; fb.className = 'qz-feedback';
     opts.innerHTML = q.options.map((o, i) => `
       <button type="button" class="qz-opt" data-v="${o.v}" aria-pressed="false">
         <span class="k">${L[i]}</span><span class="t">${o.label}</span>
       </button>`).join('');
     opts.querySelectorAll('.qz-opt').forEach((b) => b.addEventListener('click', () => pick(b)));
-    nextBtn.hidden = true;
+    nextBtn.hidden = false; nextBtn.disabled = true; nextBtn.classList.remove('ready');
+    nextBtn.innerHTML = '결과 제출하기';
   }
 
   function pick(b) {
     const q = Q[step];
-    if (q.answer && ans[q.id]) return; // concept quiz: one answer only
     ans[q.id] = b.dataset.v;
     opts.querySelectorAll('.qz-opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    if (q.answer) {
-      const ok = b.dataset.v === q.answer;
-      opts.querySelectorAll('.qz-opt').forEach((x) => {
-        x.disabled = true;
-        if (x.dataset.v === q.answer) x.classList.add('right');
-        else if (x === b) x.classList.add('wrong');
-      });
-      fb.hidden = false;
-      fb.classList.add(ok ? 'ok' : 'no');
-      fb.innerHTML = `<b>${ok ? '정답입니다! 🎉' : '아쉬워요, 정답은 B입니다.'}</b>${q.explain}`;
-      if (ok && window.dxConfetti) window.dxConfetti(b);
-      nextBtn.textContent = '결과 보기';
-    } else {
-      nextBtn.textContent = '다음';
-    }
-    nextBtn.hidden = false;
+    nextBtn.disabled = false; nextBtn.classList.add('ready');
+    root.classList.add('picked');
   }
 
   nextBtn.addEventListener('click', async () => {
-    if (step < Q.length - 1) { step++; renderQ(); return; }
-    nextBtn.disabled = true; nextBtn.textContent = '저장 중…';
+    if (!ans.q1) return;
+    nextBtn.disabled = true; nextBtn.textContent = '제출 중…';
     try {
       await submit();
       mine = { ...ans }; st.set(MY, mine);
       showDone();
+      window.dxConfetti && window.dxConfetti(done.querySelector('.qz-type-ic'));
     } catch (e) {
       window.dxToast && window.dxToast('저장하지 못했습니다. 잠시 후 다시 눌러 주세요.');
-    } finally { nextBtn.disabled = false; nextBtn.textContent = '결과 보기'; }
+    } finally { nextBtn.disabled = !ans.q1; nextBtn.textContent = '결과 제출하기'; }
   });
 
   function showDone() {
     form.hidden = true; done.hidden = false;
     const t = TYPES[mine.q1] || TYPES.l1;
-    const ok = mine.q2 === Q[1].answer;
     done.querySelector('.qz-type').innerHTML = `
       <span class="qz-type-ic">${t.icon}</span>
       <div><small>나의 Gemini Notebook 유형</small><b>${t.name}</b><p>${t.msg}</p></div>`;
-    done.querySelector('.qz-score').innerHTML = ok
-      ? '<span class="pill ok">개념 퀴즈 정답</span>'
-      : '<span class="pill no">개념 퀴즈 오답 · 정답은 ‘내가 올린 소스’</span>';
+    done.querySelector('.qz-score').innerHTML = '<span class="pill ok">제출 완료 · 오른쪽에서 연수실 전체 결과를 확인하세요</span>';
     renderResults();
   }
   $('.qz-retry').addEventListener('click', () => {
-    ans = {}; step = 0; form.hidden = false; done.hidden = true; renderQ();
+    ans = {}; step = 0; root.classList.remove('picked'); form.hidden = false; done.hidden = true; renderQ();
   });
 
   /* ---------- Results ---------- */
@@ -152,9 +123,10 @@
       <div class="rq"><div class="rq-head"><span class="rq-no">Q${i + 1}</span><h4>${q.title}</h4></div>${bars(q, big)}</div>`).join('');
     resultsEls.forEach((el) => { el.innerHTML = html(el.dataset.qzResults === 'big'); });
     setTotal(res.total || 0);
-    const c2 = res.q2 || {}; const t2 = Object.values(c2).reduce((a, b) => a + b, 0);
-    const rate = t2 ? Math.round((c2[Q[1].answer] || 0) / t2 * 100) : 0;
-    rateEls.forEach((el) => { el.textContent = t2 ? rate + '%' : '–'; });
+    const c1 = res.q1 || {};
+    let top = null, topN = 0;
+    Q[0].options.forEach((o) => { if ((c1[o.v] || 0) > topN) { topN = c1[o.v]; top = o.label; } });
+    rateEls.forEach((el) => { el.textContent = top || '–'; });
   }
   let shown = null;
   function setTotal(n) {
@@ -176,7 +148,7 @@
 
   /* ---------- Server ---------- */
   async function submit() {
-    const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ session: SESSION, clientId, q1: ans.q1, q2: ans.q2 || '' }) });
+    const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ session: SESSION, clientId, q1: ans.q1, q2: '' }) });
     const d = await r.json();
     if (!d.ok) throw new Error(d.error || 'fail');
     res = d; renderResults();

@@ -9,7 +9,7 @@
   <meta property="og:description" content="강의와 함께 보는 보조교재. 선택지를 눌러 내 수업에 맞는 프롬프트를 만드세요." />
   <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b1220'/><path d='M9 10.5c2.4-1 4.8-1 7 .6 2.2-1.6 4.6-1.6 7-.6v11c-2.4-1-4.8-1-7 .6-2.2-1.6-4.6-1.6-7-.6z' fill='none' stroke='white' stroke-width='1.8' stroke-linejoin='round'/></svg>" />
-  <link rel="stylesheet" href="assets/style.css?v=20261205a" />
+  <link rel="stylesheet" href="assets/style.css?v=20261205b" />
 </head>
 <body>
   <div class="g-line" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -42,17 +42,20 @@
 
   <!-- 표지 -->
   <header class="cover" id="top">
+    <span class="blob b1" aria-hidden="true"></span><span class="blob b2" aria-hidden="true"></span><span class="blob b3" aria-hidden="true"></span>
+    <svg class="spark s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7z"/></svg>
+    <svg class="spark s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7z"/></svg>
     <div class="container cover-inner">
       <div>
         <p class="eyebrow"><span class="dots"><i></i><i></i><i></i><i></i></span>Google for Education · DX Roadshow</p>
         <h1>생성형 AI 실전 적용<br /><span>Gemini &amp; Gemini Notebook 딥다이브</span></h1>
-        <p class="cover-lead">강의와 함께 보는 보조교재입니다.<br /><b>시작 퀴즈</b>로 몸을 풀고, 모든 프롬프트는 <b>선택지를 눌러 내 수업에 맞게</b> 바꾼 뒤 복사하세요.</p>
+        <p class="cover-lead">강의와 함께 보는 보조교재입니다.<br /><b>시작 퀴즈</b>로 가볍게 시작하고, 모든 프롬프트는 <b>선택지를 눌러 내 수업에 맞게</b> 바꾼 뒤 복사하세요.</p>
         <p class="cover-meta">2026. 12. 5. (토) · 벡스코</p>
       </div>
       <ol class="toc card" aria-label="목차">
         <li><a href="#quiz"><span>Q</span>시작 퀴즈</a></li>
         <li><a href="#s1"><span>1</span>도와주세요 Gemini</a></li>
-        <li><a href="#s2"><span>2</span>질문의 두 방향</a></li>
+        <li><a href="#s2"><span>2</span>질문하기</a></li>
         <li><a href="#s3"><span>3</span>노트북 구조</a></li>
         <li><a href="#s4"><span>4</span>채팅 맞춤설정</a></li>
         <li><a href="#s5"><span>5</span>스튜디오 출력</a></li>
@@ -68,17 +71,15 @@
 
     <!-- 시작 퀴즈 -->
     <section class="sec quiz-sec" id="quiz">
-      <div class="sec-head"><span class="no q">Q</span><div class="sh-t"><h2>시작 퀴즈</h2></div><button class="btn-line" type="button" data-qz-present>⛶ 결과 크게 보기</button></div>
-      <p class="lead">두 문항, 30초면 끝납니다. 응답은 바로 집계되어 연수실 모두가 함께 봅니다.</p>
+      <div class="sec-head"><span class="no q">Q</span><div class="sh-t"><h2><span class="emo" aria-hidden="true">🎯</span>시작 퀴즈</h2></div><button class="btn-line" type="button" data-qz-present>⛶ 결과 크게 보기</button></div>
+      <p class="lead">딱 한 문항입니다. 고른 뒤 <b class="hl-text">‘결과 제출하기’</b>를 꼭 눌러 주세요. 연수실 모두의 응답이 바로 모입니다.</p>
       <div class="qz-grid">
         <div class="card qz-card" id="quiz-app">
           <div class="qz-form">
-            <div class="qz-meta"><span class="qz-step">Q1 / 2</span><span>익명</span></div>
-            <div class="qz-progress"><i></i></div>
+            <div class="qz-meta"><span class="qz-step">한 문항 · 익명</span></div>
             <h3 class="qz-title"></h3>
             <div class="qz-options"></div>
-            <div class="qz-feedback" hidden></div>
-            <div class="qz-actions"><button type="button" class="qz-next" hidden>다음</button></div>
+                        <div class="qz-submit"><p class="qz-must"><span>필수</span>고른 뒤 아래 버튼을 꼭 눌러야 응답이 모입니다</p><button type="button" class="qz-next" disabled>결과 제출하기</button></div>
           </div>
           <div class="qz-done" hidden>
             <div class="qz-type"></div>
@@ -90,7 +91,7 @@
           <div class="qz-live-head"><h3>실시간 응답</h3><span class="live-pill" data-qz-status>연결 중…</span></div>
           <div class="qz-stats">
             <div><b class="count" data-qz-total>0</b><span>명 참여</span></div>
-            <div><b data-qz-rate>–</b><span>개념 퀴즈 정답률</span></div>
+            <div><b class="top" data-qz-rate>–</b><span>가장 많은 응답</span></div>
           </div>
           <div data-qz-results></div>
         </div>
@@ -99,14 +100,13 @@
 
     <!-- 1 -->
     <section class="sec" id="s1">
-      <div class="sec-head"><span class="no">1</span><div class="sh-t"><h2>도와주세요 Gemini</h2></div><button class="mission" type="button" data-m="1" aria-pressed="false"><i></i><span>미션 완료</span></button></div>
+      <div class="sec-head"><span class="no">1</span><div class="sh-t"><h2><span class="emo" aria-hidden="true">🤝</span>도와주세요 Gemini</h2></div><button class="mission" type="button" data-m="1" aria-pressed="false"><i></i><span>미션 완료</span></button></div>
             <div class="hub card">
         <div class="hub-head">
           <div><span class="hub-k">실습 준비</span><h3>실습용 PDF 자료</h3></div>
           <a class="btn-line" href="https://drive.google.com/drive/folders/1IESn8LEkYrAdX2Q5E8ENIANYrpyTmhKY?usp=sharing" target="_blank" rel="noopener">공유 폴더 전체 보기 ↗</a>
         </div>
         <div class="dl-list">
-          <a class="dl" href="https://drive.google.com/uc?export=download&amp;id=1fQhWjZUwDguWSVk_BmOwEcQjV17Cm8QV" target="_blank" rel="noopener"><span class="dl-ic">PDF</span><span class="dl-name">초등 사회 5-2 교과서</span><span class="dl-size">77MB</span><span class="dl-go" aria-hidden="true">↓</span></a>
           <a class="dl" href="https://drive.google.com/uc?export=download&amp;id=1Kp4EKevOM1CTwCQIkh5qSP45_nzAemg8" target="_blank" rel="noopener"><span class="dl-ic">PDF</span><span class="dl-name">국어 5-2 가 · 2단원</span><span class="dl-size">49MB</span><span class="dl-go" aria-hidden="true">↓</span></a>
           <a class="dl" href="https://drive.google.com/uc?export=download&amp;id=17dNlYlG10egF51lg_xn3qtl3fFRo1pNs" target="_blank" rel="noopener"><span class="dl-ic">PDF</span><span class="dl-name">국어 5-2 가 · 3단원</span><span class="dl-size">53MB</span><span class="dl-go" aria-hidden="true">↓</span></a>
           <a class="dl" href="https://drive.google.com/uc?export=download&amp;id=1_MO_mZD2yzmfg-V5lA_i7qrAWmMn0gA5" target="_blank" rel="noopener"><span class="dl-ic">PDF</span><span class="dl-name">탐구 질문 프로젝트 가이드북</span><span class="dl-size">31MB</span><span class="dl-go" aria-hidden="true">↓</span></a>
@@ -136,17 +136,17 @@
 
     <!-- 2 -->
     <section class="sec" id="s2">
-      <div class="sec-head"><span class="no">2</span><div class="sh-t"><h2>질문의 두 방향</h2></div><button class="mission" type="button" data-m="2" aria-pressed="false"><i></i><span>미션 완료</span></button></div>
-      <p class="lead">같은 자료라도 질문의 방향에 따라 답이 달라집니다. 선택지를 눌러 내 질문으로 바꿔 보세요.</p>
+      <div class="sec-head"><span class="no">2</span><div class="sh-t"><h2><span class="emo" aria-hidden="true">💬</span>질문하기</h2></div><button class="mission" type="button" data-m="2" aria-pressed="false"><i></i><span>미션 완료</span></button></div>
+      <p class="lead">핵심을 정리하고 싶을 때와 아이디어를 넓히고 싶을 때, 묻는 방법이 다릅니다. 선택지를 눌러 내 질문으로 바꿔 보세요.</p>
       <div class="grid2 builders2">
-        <div class="builder card" data-builder="conv" data-title="수렴적 탐구 · 정답과 핵심 도출"></div>
-        <div class="builder card" data-builder="div" data-title="발산적 탐구 · 아이디어 확장"></div>
+        <div class="builder card" data-builder="conv" data-title="핵심 정리하기 · 수렴적 질문"></div>
+        <div class="builder card" data-builder="div" data-title="아이디어 넓히기 · 발산적 질문"></div>
       </div>
     </section>
 
     <!-- 3 -->
     <section class="sec" id="s3">
-      <div class="sec-head"><span class="no">3</span><div class="sh-t"><h2>Gemini Notebook의 구조</h2></div><button class="mission" type="button" data-m="3" aria-pressed="false"><i></i><span>미션 완료</span></button></div>
+      <div class="sec-head"><span class="no">3</span><div class="sh-t"><h2><span class="emo" aria-hidden="true">🗂️</span>Gemini Notebook의 구조</h2></div><button class="mission" type="button" data-m="3" aria-pressed="false"><i></i><span>미션 완료</span></button></div>
       <div class="gn-stage" data-fit="980">
         <div class="gn">
           <div class="gn-top">
@@ -206,14 +206,14 @@
 
     <!-- 4 -->
     <section class="sec" id="s4">
-      <div class="sec-head"><span class="no">4</span><div class="sh-t"><h2>채팅 맞춤설정</h2></div><button class="mission" type="button" data-m="4" aria-pressed="false"><i></i><span>미션 완료</span></button></div>
+      <div class="sec-head"><span class="no">4</span><div class="sh-t"><h2><span class="emo" aria-hidden="true">⚙️</span>채팅 맞춤설정</h2></div><button class="mission" type="button" data-m="4" aria-pressed="false"><i></i><span>미션 완료</span></button></div>
       <p class="lead">완성된 문장을 Gemini Notebook의 채팅 맞춤설정에 붙여 넣으면, 이 노트북의 답변 방식이 정해집니다.</p>
       <div class="builder card" data-builder="chat" data-title="채팅 맞춤설정 만들기"></div>
     </section>
 
     <!-- 5 -->
     <section class="sec" id="s5">
-      <div class="sec-head"><span class="no">5</span><div class="sh-t"><h2>스튜디오 출력하기</h2></div><button class="mission" type="button" data-m="5" aria-pressed="false"><i></i><span>미션 완료</span></button></div>
+      <div class="sec-head"><span class="no">5</span><div class="sh-t"><h2><span class="emo" aria-hidden="true">🎨</span>스튜디오 출력하기</h2></div><button class="mission" type="button" data-m="5" aria-pressed="false"><i></i><span>미션 완료</span></button></div>
       <p class="lead">같은 자료라도 기본 출력보다 <b>맞춤 프롬프트</b>를 넣은 출력이 훨씬 좋아집니다. 산출물을 고르고, 선택지를 눌러 맞춤설정 문장을 만드세요.</p>
 
             <div class="compare">
@@ -284,7 +284,7 @@
 
     <!-- 6 -->
     <section class="sec" id="s6">
-      <div class="sec-head"><span class="no">6</span><div class="sh-t"><h2>프롬프트 만들기</h2></div><button class="mission" type="button" data-m="6" aria-pressed="false"><i></i><span>미션 완료</span></button></div>
+      <div class="sec-head"><span class="no">6</span><div class="sh-t"><h2><span class="emo" aria-hidden="true">✍️</span>프롬프트 만들기</h2></div><button class="mission" type="button" data-m="6" aria-pressed="false"><i></i><span>미션 완료</span></button></div>
       <p class="lead">다섯 요소를 직접 채워 한 번에 조립하고, 막히면 Gemini에게 묻고, 잘 된 방식은 스킬로 저장합니다.</p>
       <div class="pctfe card" id="pctfe">
         <div class="bd-head"><span class="bd-title">P-C-T-F-E 프롬프트 조립기</span><div class="pc-btns"><button type="button" class="bd-reset" id="pctfe-sample">예시 채우기</button><button type="button" class="bd-reset" id="pctfe-clear">비우기</button></div></div>
@@ -308,7 +308,7 @@
 
     <!-- 7 -->
     <section class="sec" id="s7">
-      <div class="sec-head"><span class="no">7</span><div class="sh-t"><h2>내 수업 맞춤형 챗봇 만들기</h2></div><button class="mission" type="button" data-m="7" aria-pressed="false"><i></i><span>미션 완료</span></button></div>
+      <div class="sec-head"><span class="no">7</span><div class="sh-t"><h2><span class="emo" aria-hidden="true">🤖</span>내 수업 맞춤형 챗봇 만들기</h2></div><button class="mission" type="button" data-m="7" aria-pressed="false"><i></i><span>미션 완료</span></button></div>
       <div class="share-wrap">
         <div class="share-mock" aria-label="Gemini Notebook 공유 창">
           <div class="sh-head"><span>⟨⟩ “내 수업” 공유</span><i>✕</i></div>
@@ -330,7 +330,7 @@
 
     <!-- 8 -->
     <section class="sec" id="s8">
-      <div class="sec-head"><span class="no">8</span><div class="sh-t"><h2>정리</h2></div><button class="mission" type="button" data-m="8" aria-pressed="false"><i></i><span>미션 완료</span></button></div>
+      <div class="sec-head"><span class="no">8</span><div class="sh-t"><h2><span class="emo" aria-hidden="true">📝</span>정리</h2></div><button class="mission" type="button" data-m="8" aria-pressed="false"><i></i><span>미션 완료</span></button></div>
       <ol class="recap card">
         <li><b>소스부터</b><span>자료를 먼저 올리면 노트북 이름까지 자동으로 정해집니다.</span></li>
         <li><b>맞춤설정</b><span>채팅 맞춤설정으로 학년과 답변 방식을 한 번에 정해 둡니다.</span></li>
@@ -348,7 +348,7 @@
 
     <!-- 부록 -->
     <section class="sec appendix" id="appendix">
-      <div class="sec-head"><span class="no">+</span><h2>부록 · Gemini Notebook 프롬프트 웹앱</h2></div>
+      <div class="sec-head"><span class="no">+</span><h2><span class="emo" aria-hidden="true">🧰</span>부록 · Gemini Notebook 프롬프트 웹앱</h2></div>
       <div class="app-card card">
         <div class="app-intro">
           <span class="tag blue">Notebook Studio Lab</span>
@@ -381,8 +381,7 @@
       <div class="pv-right">
         <span class="live-pill" data-qz-status>연결 중…</span>
         <div class="pv-count"><b class="count" data-qz-total>0</b><span>명</span></div>
-        <div class="pv-count"><b data-qz-rate>–</b><span>정답률</span></div>
-        <button class="btn-line pv-close" type="button">닫기 (Esc)</button>
+                <button class="btn-line pv-close" type="button">닫기 (Esc)</button>
       </div>
     </div>
     <div class="pv-main">
@@ -398,9 +397,9 @@
     </div>
   </footer>
 
-  <script src="assets/main.js?v=20261205a"></script>
-  <script src="assets/builder.js?v=20261205a"></script>
-  <script src="assets/tools.js?v=20261205a"></script>
-  <script src="assets/quiz.js?v=20261205a"></script>
+  <script src="assets/main.js?v=20261205b"></script>
+  <script src="assets/builder.js?v=20261205b"></script>
+  <script src="assets/tools.js?v=20261205b"></script>
+  <script src="assets/quiz.js?v=20261205b"></script>
 </body>
 </html>
